@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/imprint",
+      "destination": "/privacy",
+      "statusCode": 301
+    },
+    {
       "source": "/b2b-attribution-pilot",
       "destination": "/pilot",
       "statusCode": 301
