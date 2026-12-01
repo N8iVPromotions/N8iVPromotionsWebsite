@@ -60,10 +60,15 @@
     </div>
     <div class="conversion-hero-visual">
       <div class="conversion-home-art" aria-hidden="true">
-        <img src="/assets/world/scene-01-mobile-poster.png"
-          srcset="/assets/world/scene-01-mobile-poster.png 1280w, /assets/world/scene-01-poster.png 1920w"
-          sizes="(min-width: 1264px) 483px, (min-width: 768px) 42vw, calc(100vw - 40px)"
-          width="1280" height="720" alt="" loading="eager" decoding="async" fetchpriority="high">
+        <picture>
+          <source type="image/webp"
+            srcset="/assets/world/hero-poster-480.webp 480w, /assets/world/hero-poster-768.webp 768w, /assets/world/hero-poster-1280.webp 1280w"
+            sizes="(min-width: 1264px) 483px, (min-width: 768px) 42vw, calc(100vw - 40px)">
+          <img src="/assets/world/scene-01-mobile-poster.png"
+            srcset="/assets/world/scene-01-mobile-poster.png 1280w, /assets/world/scene-01-poster.png 1920w"
+            sizes="(min-width: 1264px) 483px, (min-width: 768px) 42vw, calc(100vw - 40px)"
+            width="1280" height="720" alt="" loading="eager" decoding="async" fetchpriority="high">
+        </picture>
       </div>
       <div class="conversion-hero-receipt-wrap" id="receipt">
         <figure class="conversion-receipt">
