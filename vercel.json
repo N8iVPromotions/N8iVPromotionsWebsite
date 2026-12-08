@@ -100,6 +100,10 @@
   ],
   "rewrites": [
     {
+      "source": "/favicon.ico",
+      "destination": "/assets/clarity/favicon.svg"
+    },
+    {
       "source": "/insights/payment-cleared-crm-deal-still-open",
       "destination": "/blog/payment-cleared-crm-deal-still-open"
     },

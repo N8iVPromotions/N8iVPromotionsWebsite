@@ -25,7 +25,7 @@ Describe missing identifiers and records. Observed attribution does not establis
 A recommendation to scale, test, or repair, with the evidence beside it.
 
 Explore the $750 one-time B2B Attribution Pilot:
-https://www.n8ivpromotions.com/b2b-attribution-pilot
+https://www.n8ivpromotions.com/pilot
 
 Start the free 15-question self-audit:
 https://www.n8ivpromotions.com/revenue-self-audit

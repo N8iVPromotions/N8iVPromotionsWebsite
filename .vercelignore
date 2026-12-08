@@ -1,0 +1,8 @@
+# Repo internals that should not be served from the public site.
+.agents
+docs
+tests
+AUDIT.md
+DESIGN.md
+env.example
+skills-lock.json

@@ -1,0 +1,29 @@
+# N8iV Promotions
+
+> N8iV Promotions LLC helps marketing agencies show clients which ads can be traced to paying customers. It reconciles ad spend, CRM deals, and payment records into a written Revenue Receipt. Founder: Zajen McArton. Based in Scottsdale, Arizona.
+
+The entry offer is a one-time $750 attribution pilot: one agency client, one completed month, comparing Meta Ads spend, HubSpot deals, and Stripe payments. Access is read-only. It starts with a free 30-minute Fit Review call.
+
+## Offer
+
+- [Home](https://www.n8ivpromotions.com/): What the service does, how it works, pricing, and common questions
+- [$750 agency attribution pilot](https://www.n8ivpromotions.com/pilot): Scope, deliverables, and the three steps of the pilot
+- [Agency Fit Review](https://www.n8ivpromotions.com/book): Book the free 30-minute call
+- [Revenue Receipt self-audit](https://www.n8ivpromotions.com/revenue-self-audit): Free 15-question score of how well marketing connects ad spend, CRM deals, and closed revenue
+
+## Insights
+
+- [The payment cleared. Why is the deal still open?](https://www.n8ivpromotions.com/insights/payment-cleared-crm-deal-still-open): Reconciling payments against stale CRM deal stages before a budget decision
+- [Performance Marketing Is Done Guessing](https://www.n8ivpromotions.com/insights/performance-marketing-done-guessing-revenue-proof): Why agencies need closed-revenue proof beyond platform dashboards
+- [Most Agencies Are Optimizing Only 40% of the Funnel](https://www.n8ivpromotions.com/insights/agencies-optimizing-40-percent-of-the-funnel): The CRM, sales, and closed-revenue signals most agency reporting misses
+- [How Agencies Can Productize Revenue Reporting Across Client Accounts](https://www.n8ivpromotions.com/insights/productize-revenue-reporting-across-client-accounts): Standardizing revenue reporting without assuming every client stack is identical
+- [The Monthly Marketing Report a Founder Actually Needs](https://www.n8ivpromotions.com/insights/monthly-marketing-report-founders-need): Decisions, revenue evidence, pipeline movement, and data-quality warnings
+- [Building a Revenue Intelligence Stack From Scratch](https://www.n8ivpromotions.com/insights/revenue-intelligence-stack-from-scratch): Ad platforms, analytics, CRM, payment evidence, validation, and reporting
+- [How to Turn Search Console Data Into a Revenue-Led SEO Roadmap](https://www.n8ivpromotions.com/insights/search-console-revenue-led-seo-roadmap): Connecting search demand and buyer intent to CRM and revenue outcomes
+- [Building Content Pillars From Buyer Signals Instead of Guesswork](https://www.n8ivpromotions.com/insights/buyer-signals-content-pillars): Content planning from buyer questions, objections, and sales evidence
+
+## Policies
+
+- [Security and data handling](https://www.n8ivpromotions.com/security): Read-only access, scoped permissions, retention limits
+- [Privacy policy](https://www.n8ivpromotions.com/privacy)
+- [Website terms](https://www.n8ivpromotions.com/terms)
