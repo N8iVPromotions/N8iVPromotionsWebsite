@@ -56,6 +56,7 @@
       <p class="conversion-hero-body">Walk into the budget review with an answer you can show. We match Meta spend, HubSpot deals, and Stripe payments for one client, then show where the trail holds and where it breaks.</p>
       <div class="conversion-hero-actions">
         <a class="conversion-button" href="/book" data-location="home_hero">Request a free Fit Review</a>
+        <a class="conversion-text-link" href="#receipt-preview">Explore the sample receipt</a>
       </div>
       <p class="conversion-hero-note">One client. One completed month. $750 one-time pilot if it fits.</p>
     </div>
@@ -89,6 +90,72 @@
 
   <!-- TODO: Add Joseph Gennaro's approved quote in js/conversion-config.js. Empty quotes stay hidden. -->
   <section class="conversion-proof" data-fit-quote hidden aria-label="Client perspective"></section>
+
+  <section class="conversion-section conversion-shell receipt-preview" id="receipt-preview" aria-labelledby="receipt-preview-title" data-receipt-preview>
+    <div class="receipt-preview-intro">
+      <div>
+        <p class="conversion-label">Sample deliverable</p>
+        <h2 class="conversion-section-title" id="receipt-preview-title">See what backs the number.</h2>
+      </div>
+      <p>See what you’d put in front of a client, then follow the records behind it.</p>
+    </div>
+    <div class="receipt-preview-card">
+      <div class="receipt-preview-bar">
+        <div>
+          <p class="receipt-preview-name">Revenue Receipt</p>
+          <p class="receipt-preview-caption">October · Illustrative sample, not client data</p>
+        </div>
+        <div class="receipt-preview-tabs" data-receipt-tabs hidden>
+          <button id="receipt-summary-tab" type="button" aria-controls="receipt-summary">Summary</button>
+          <button id="receipt-evidence-tab" type="button" aria-controls="receipt-evidence">Source evidence</button>
+        </div>
+      </div>
+      <div class="receipt-preview-panel" id="receipt-summary">
+        <div class="receipt-preview-overview">
+          <div>
+            <h3>Where the payments landed</h3>
+            <p class="receipt-preview-caption">$41,250 in payments reviewed</p>
+            <dl class="receipt-preview-metrics">
+              <div><dt>Linked to Meta</dt><dd>$36,800</dd></div>
+              <div><dt>Still unresolved</dt><dd>$4,450</dd></div>
+            </dl>
+            <div class="receipt-preview-split" aria-hidden="true"><span></span><span></span></div>
+          </div>
+          <aside class="receipt-preview-decision" aria-labelledby="receipt-decision-title">
+            <p class="conversion-label">Next budget review</p>
+            <h3 id="receipt-decision-title">Check the $4,450 before shifting spend.</h3>
+            <p>Leave payments without a verified source out of campaign totals. If crediting them differently could change your decision, fix that gap first.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="receipt-preview-panel" id="receipt-evidence">
+        <h3>Two payments, two outcomes</h3>
+        <p class="receipt-preview-caption">Example line items within the same October totals.</p>
+        <article class="receipt-preview-case" aria-labelledby="receipt-case-linked">
+          <div>
+            <p class="receipt-preview-status is-linked">Linked to Meta</p>
+            <h4 id="receipt-case-linked">$1,250 payment</h4>
+          </div>
+          <ol class="receipt-preview-trace" aria-label="Matched payment evidence trail">
+            <li><strong>Meta</strong><span>October lead-gen campaign</span></li>
+            <li><strong>HubSpot</strong><span>Deal records that campaign and links to the payment</span></li>
+            <li><strong>Stripe</strong><span>Successful $1,250 payment</span></li>
+          </ol>
+        </article>
+        <article class="receipt-preview-case" aria-labelledby="receipt-case-unresolved">
+          <div>
+            <p class="receipt-preview-status">Source unresolved</p>
+            <h4 id="receipt-case-unresolved">$750 payment</h4>
+          </div>
+          <p>Stripe shows the payment and it matches a HubSpot deal, but the deal has no verified campaign source. It stays in payments reviewed and out of Meta’s total.</p>
+        </article>
+        <div class="receipt-preview-foot">
+          <p>A linked payment shows a traceable source, not that the ad caused the sale.</p>
+          <a class="conversion-text-link" href="/security">Read about data access</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="conversion-section conversion-shell" id="how" aria-labelledby="how-title">
     <h2 class="conversion-section-title" id="how-title">How it works</h2>

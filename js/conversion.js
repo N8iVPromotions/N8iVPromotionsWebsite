@@ -152,5 +152,48 @@
     section.hidden = false;
   });
 
+  const receipt = document.querySelector('[data-receipt-preview]');
+  const receiptTabList = receipt?.querySelector('[data-receipt-tabs]');
+  if (receiptTabList) {
+    const tabs = [...receiptTabList.querySelectorAll('button[aria-controls]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    // Only hide fallback content after both accessible views can be wired up.
+    if (tabs.length === 2 && panels.every(panel => panel && receipt.contains(panel))) {
+      const select = (index, moveFocus = false) => {
+        tabs.forEach((tab, i) => {
+          const active = i === index;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          panels[i].hidden = !active;
+        });
+        if (moveFocus) tabs[index].focus();
+      };
+      receiptTabList.setAttribute('role', 'tablist');
+      receiptTabList.setAttribute('aria-label', 'Sample Revenue Receipt views');
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('role', 'tab');
+        panels[i].setAttribute('role', 'tabpanel');
+        panels[i].setAttribute('aria-labelledby', tab.id);
+        panels[i].tabIndex = 0;
+        tab.addEventListener('click', () => select(i));
+        tab.addEventListener('keydown', event => {
+          const last = tabs.length - 1;
+          const next = {
+            ArrowLeft: (i + last) % tabs.length,
+            ArrowRight: (i + 1) % tabs.length,
+            Home: 0,
+            End: last
+          }[event.key];
+          if (!Number.isInteger(next)) return;
+          event.preventDefault();
+          select(next, true);
+        });
+      });
+      select(0);
+      receiptTabList.closest('.receipt-preview-card').classList.add('is-enhanced');
+      receiptTabList.hidden = false;
+    }
+  }
+
   window.N8iVConversion = Object.freeze({ track });
 })();
