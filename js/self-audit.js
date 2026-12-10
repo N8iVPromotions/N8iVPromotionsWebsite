@@ -145,6 +145,10 @@
       const delivery = result.emailDelivered ? 'Your email copy was accepted by our email provider; inbox delivery is not confirmed.' : 'Your email copy could not be sent. Your score remains available above.';
       resultPanel.querySelector('[data-followup-message]').textContent = `${delivery} ${data.followUpConsent ? 'You opted in to follow-up about this audit.' : 'You did not opt in to follow-up about this audit.'} A fit call requires a separate booking.`;
       window.N8iVAttribution?.track?.('self_audit_email_requested', { score_band: localResult.band, follow_up_consent: data.followUpConsent ? 'yes' : 'no' });
+      try {
+        window.n8iv?.('identify', data.email);
+        window.n8iv?.('lead', { form: 'self_audit_email' });
+      } catch (_) { /* Tracking must not affect a confirmed submission. */ }
     } catch (err) { error.textContent = `${err.message} Your score is still available above. You can retry the email copy or book a free fit call separately.`; }
     finally {
       submit.disabled = false; submit.textContent = 'Email my score';
