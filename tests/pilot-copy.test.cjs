@@ -89,7 +89,7 @@ test('the Fit Review links directly to the verified calendar without embedding i
   assert.match(booking, /mailto:/);
 });
 
-test('the calendar handoff keeps campaign parameters on the site and counts a click, not a booking', () => {
+test('the calendar handoff carries only UTM tags to HubSpot and counts a click, not a booking', () => {
   const vm = require('node:vm');
   const url = 'https://meetings-na2.hubspot.com/zajen/agency-fit-review';
   class Link {
@@ -97,6 +97,7 @@ test('the calendar handoff keeps campaign parameters on the site and counts a cl
     matches(selector) { return selector === '[data-meetings-direct]'; }
     closest() { return this; }
     getAttribute() { return this.href; }
+    setAttribute(name, value) { if (name === 'href') this.href = value; }
   }
   const link = new Link();
   const location = new URL('https://www.n8ivpromotions.com/book?utm_source=qa&utm_campaign=agency&gclid=test&_vercel_probe=test&email=test');
@@ -113,7 +114,11 @@ test('the calendar handoff keeps campaign parameters on the site and counts a cl
       addEventListener: (name, handler) => { handlers[name] = handler; }
     }
   });
-  assert.equal(link.href, url);
+  const handoff = new URL(link.href);
+  assert.equal(handoff.origin + handoff.pathname, url);
+  assert.equal(handoff.searchParams.get('utm_source'), 'qa');
+  assert.equal(handoff.searchParams.get('utm_campaign'), 'agency');
+  assert.deepEqual([...handoff.searchParams.keys()].sort(), ['utm_campaign', 'utm_source']);
   assert.equal(events.length, 0);
   handlers.click({ target: link });
   assert.equal(JSON.stringify(events), JSON.stringify([['event', { name: 'cta_click', data: { location: 'book_calendar' } }]]));

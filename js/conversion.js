@@ -89,14 +89,30 @@
       link.setAttribute('href', url.pathname + url.search + url.hash);
     } catch (_) { /* The original native link remains usable. */ }
   }
-  document.querySelectorAll('a[href]').forEach(preserveBookingQuery);
+  // Carry the visitor's campaign tags onto the HubSpot calendar link so a
+  // booked meeting keeps its ad or post source in HubSpot.
+  function preserveCalendarQuery(link) {
+    try {
+      if (!link.matches('[data-meetings-direct]')) return;
+      const url = new URL(link.getAttribute('href'), window.location.href);
+      if (url.origin + url.pathname !== reviewCalendarUrl) return;
+      Object.entries(campaign).forEach(([key, value]) => {
+        if (/^utm_/.test(key) && !url.searchParams.has(key)) url.searchParams.set(key, value);
+      });
+      link.setAttribute('href', url.href);
+    } catch (_) { /* The original calendar link remains usable. */ }
+  }
+  document.querySelectorAll('a[href]').forEach(link => {
+    preserveBookingQuery(link);
+    preserveCalendarQuery(link);
+  });
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
     if (!link || link.getAttribute('href').startsWith('#')) return;
     preserveBookingQuery(link);
     try {
       const url = new URL(link.getAttribute('href'), window.location.href);
-      if (link.matches('[data-meetings-direct]') && url.href === reviewCalendarUrl) {
+      if (link.matches('[data-meetings-direct]') && url.origin + url.pathname === reviewCalendarUrl) {
         track('cta_click', { location: 'book_calendar' });
         return;
       }
