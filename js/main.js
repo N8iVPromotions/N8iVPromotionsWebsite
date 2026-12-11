@@ -338,6 +338,10 @@
       window.gtag?.('event', 'generate_lead', { form_id: 'contact_request' });
       setStatus('Your request was sent. Expect a reply within 1 business day.', 'success');
       showDone();
+      try {
+        window.n8iv?.('identify', data.email);
+        window.n8iv?.('lead', { form: 'contact_request' });
+      } catch (_) { /* Tracking must not affect a confirmed submission. */ }
     } catch (error) {
       console.error(error);
       // Keep the form and draft available until delivery is confirmed.
@@ -395,6 +399,10 @@
       form.reset();
       window.N8iVAttribution?.track?.('newsletter_signup', { form: 'insights_newsletter' });
       setStatus("You're subscribed. Watch your inbox for the next issue.", 'success');
+      try {
+        window.n8iv?.('identify', data.email);
+        window.n8iv?.('lead', { form: 'insights_newsletter' });
+      } catch (_) { /* Tracking must not affect a confirmed submission. */ }
     } catch (error) {
       console.error(error);
       setStatus(message, 'error');

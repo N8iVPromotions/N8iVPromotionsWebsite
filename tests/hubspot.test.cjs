@@ -115,7 +115,7 @@ test('CSP preserves original directives and allows only same-origin Blob media',
   };
   const actual = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'))).headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
   const withoutOpenAI = actual.replaceAll(' https://bzrcdn.openai.com', '').replaceAll(' https://bzr.openai.com', '')
-    .replaceAll(' https://analytics.google.com', '').replaceAll(' https://www.google.com', '').replaceAll(' https://stats.g.doubleclick.net', '');
+    .replaceAll(' https://analytics.google.com', '').replaceAll(' https://arie-command-center.vercel.app', '').replaceAll(' https://www.google.com', '').replaceAll(' https://stats.g.doubleclick.net', '');
   assert.match(actual, /(?:^|; )media-src 'self' blob:(?:;|$)/);
   assert.equal(withoutOpenAI.replace("media-src 'self' blob:; ", ""), original.split('; ').map(d => d + (additions[d.split(' ')[0]] ? ' ' + additions[d.split(' ')[0]] : '')).join('; '));
 });
