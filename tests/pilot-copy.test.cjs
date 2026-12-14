@@ -24,6 +24,11 @@ test('paid visitors see the price and booking action before the receipt', () => 
   assert.ok(footer, 'The pilot has a legal footer');
   assert.deepEqual(Array.from(footer[1].matchAll(/href="([^"]+)"/g), m => m[1]), ['/privacy', '/terms']);
   assert.match(pilot, /data-location="pilot_sticky"/);
+  for (const page of [homepage, pilot]) {
+    const actions = Array.from(page.matchAll(/<a\b[^>]*class="[^"]*\bconversion-button\b[^"]*"[^>]*href="\/book"[^>]*>([\s\S]*?)<\/a>/g), m => m[1].trim());
+    assert.ok(actions.length > 0);
+    assert.ok(actions.every(label => label === 'Request a Fit Review'), 'All primary booking actions use the same label');
+  }
 });
 
 test('both receipts clearly identify the illustrative data and optional quote', () => {
@@ -80,8 +85,8 @@ test('the self-audit is optional and shown only in the home footer', () => {
 });
 
 test('the Fit Review links directly to the verified calendar without embedding it', () => {
-  assert.match(booking, /href="https:\/\/meetings-na2\.hubspot\.com\/zajen\/agency-fit-review" data-meetings-direct[^>]*>Choose a time<\/a>/);
-  assert.match(booking, /Book 30 minutes on the HubSpot calendar/);
+  assert.match(booking, /href="https:\/\/meetings-na2\.hubspot\.com\/zajen\/agency-fit-review" data-meetings-direct[^>]*>Request a Fit Review<\/a>/);
+  assert.match(booking, /Your Fit Review is booked only when HubSpot confirms it/);
   assert.match(booking, /referrerpolicy="no-referrer"/);
   assert.doesNotMatch(booking, /calendar\.app\.google|Select 30 mins/i);
   assert.doesNotMatch(booking, /<iframe|data-meetings-embed|MeetingsEmbedCode/i);

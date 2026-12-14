@@ -121,7 +121,7 @@ function formFixture({ selector }, { httpOK = true, result = { ok: true, emailDe
     for (let i = 0; i < 5; i++) listeners.click({ target: { closest: value => value === '[data-next]' } });
   }
   return {
-    calls, status: isAudit ? node('[data-followup-message]') : status,
+    calls, status: isAudit ? node('[data-audit-status]') : status,
     submit: () => listeners.submit({ preventDefault() {} })
   };
 }
@@ -137,11 +137,9 @@ for (const form of forms) {
     const failure = formFixture(form, { httpOK: false });
     await failure.submit();
     assert.deepEqual(failure.calls, []);
-    if (form.name !== 'insights_newsletter') {
-      const unconfirmed = formFixture(form, { result: {} });
-      await unconfirmed.submit();
-      assert.deepEqual(unconfirmed.calls, []);
-    }
+    const unconfirmed = formFixture(form, { result: {} });
+    await unconfirmed.submit();
+    assert.deepEqual(unconfirmed.calls, []);
   });
 
   test(form.name + ' still confirms success without the tracker', async () => {

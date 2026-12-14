@@ -33,8 +33,20 @@
   const panelsWrap = form.querySelector('[data-question-panels]');
   const resultPanel = form.querySelector('[data-result-panel]');
   const error = form.querySelector('[data-audit-error]');
+  const emailStatus = form.querySelector('[data-audit-status]');
   let step = 0;
   let completionTracked = false;
+  let emailPending = false;
+
+  function setEmailStatus(message, state) {
+    form.setAttribute?.('data-submission-state', state === 'pending' ? 'submitting' : state);
+    error.textContent = state === 'error' ? message : '';
+    error.setAttribute?.('data-feedback-state', state === 'error' ? 'error' : 'idle');
+    if (emailStatus) {
+      emailStatus.textContent = state === 'error' ? '' : message;
+      emailStatus.setAttribute?.('data-feedback-state', state);
+    }
+  }
 
   panelsWrap.innerHTML = sections.map((section, sectionIndex) => `<section class="audit-panel" data-section="${sectionIndex}"><div class="audit-step-label">Section ${sectionIndex + 1} of ${sections.length}</div><h2>${section.title}</h2><p class="audit-step-intro">${section.intro}</p>${section.questions.map((question, questionIndex) => { const index = sectionIndex * 3 + questionIndex; return `<fieldset class="audit-question"><legend>${index + 1}. ${question}</legend><div class="audit-options">${choices.map(([label,value]) => `<div class="audit-option"><input id="q${index}-${value}" type="radio" name="q${index}" value="${value}" required><label for="q${index}-${value}">${label}</label></div>`).join('')}</div></fieldset>`; }).join('')}<div class="audit-error" data-step-error role="alert"></div><div class="audit-actions">${sectionIndex ? '<button class="audit-back" type="button" data-back>Back</button>' : '<span></span>'}<button class="btn btn-primary audit-btn" type="button" data-next>${sectionIndex === sections.length - 1 ? 'Get my result' : 'Next section'}</button></div></section>`).join('');
   const questionPanels = [...form.querySelectorAll('[data-section]')];
@@ -49,6 +61,9 @@
     form.querySelector('[data-progress-percent]').textContent = `${progress}%`;
     form.querySelector('[data-progress-bar]').style.transform = `scaleX(${progress / 100})`;
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const heading = panel.querySelector('h2');
+    heading?.setAttribute?.('tabindex', '-1');
+    heading?.focus?.({ preventScroll: true });
   }
   // Keep answers in this tab so a refresh or back swipe doesn't wipe them.
   const DRAFT_KEY = 'n8iv_self_audit_draft';
@@ -117,17 +132,21 @@
     try { window.N8iVAuditConversion?.(readAnswers()); } catch (_) { /* Measurement must never block results. */ }
   }
   form.addEventListener('submit', async event => {
-    event.preventDefault(); error.textContent = '';
+    event.preventDefault();
+    if (emailPending) return;
     if (step < sections.length) return;
-    if (!form.reportValidity()) { error.textContent = 'To email a copy, complete your name, work email, and company. Your score is available above.'; return; }
+    if (!form.reportValidity()) { setEmailStatus('To email a copy, complete your name, work email, and company. Your score is available above.', 'error'); return; }
     const submit = form.querySelector('button[type="submit"]');
-    submit.disabled = true; submit.textContent = 'Sending...';
     const data = Object.fromEntries(new FormData(form).entries());
+    if (form.querySelector('.cf-turnstile') && !data['cf-turnstile-response']) {
+      setEmailStatus('The human check is not ready. Try again in a moment. If it does not load, reload this page. Your score and details are still available.', 'error');
+      return;
+    }
     data.answers = readAnswers();
     data.followUpConsent = data.followUpConsent === 'yes';
     const localResult = window.N8iVAuditScore(data.answers);
     saveFitSummaryHandoff(data, localResult);
-    Object.assign(data, window.N8iVAttribution?.getPayload?.() || {});
+    try { Object.assign(data, window.N8iVAttribution?.getPayload?.() || {}); } catch (_) {}
     let hubspotOptOut = false;
     try { hubspotOptOut = localStorage.getItem('n8iv_ga_opt_out') === '1'; } catch (e) {}
     if (hubspotOptOut) {
@@ -138,20 +157,33 @@
       data.pageUri = typeof location !== 'undefined' ? location.href : '';
       data.pageName = document.title;
     }
+    emailPending = true;
+    submit.disabled = true;
+    submit.textContent = 'Sending...';
+    submit.setAttribute?.('aria-busy', 'true');
+    form.setAttribute?.('aria-busy', 'true');
+    setEmailStatus('Sending your score. Keep this page open.', 'pending');
     try {
       const response = await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.ok !== true || typeof result.emailDelivered !== 'boolean') throw new Error(result.error || 'We could not confirm your email request.');
       const delivery = result.emailDelivered ? 'Your email copy was accepted by our email provider; inbox delivery is not confirmed.' : 'Your email copy could not be sent. Your score remains available above.';
-      resultPanel.querySelector('[data-followup-message]').textContent = `${delivery} ${data.followUpConsent ? 'You opted in to follow-up about this audit.' : 'You did not opt in to follow-up about this audit.'} A fit call requires a separate booking.`;
-      window.N8iVAttribution?.track?.('self_audit_email_requested', { score_band: localResult.band, follow_up_consent: data.followUpConsent ? 'yes' : 'no' });
+      if (!result.emailDelivered) {
+        setEmailStatus(`${delivery} Your details are still here. Please try again.`, 'error');
+        return;
+      }
+      setEmailStatus(`${delivery} ${data.followUpConsent ? 'You opted in to follow-up about this audit.' : 'You did not opt in to follow-up about this audit.'} A Fit Review requires a separate request.`, 'success');
+      try { window.N8iVAttribution?.track?.('self_audit_email_requested', { score_band: localResult.band, follow_up_consent: data.followUpConsent ? 'yes' : 'no' }); } catch (_) {}
       try {
         window.n8iv?.('identify', data.email);
         window.n8iv?.('lead', { form: 'self_audit_email' });
       } catch (_) { /* Tracking must not affect a confirmed submission. */ }
-    } catch (err) { error.textContent = `${err.message} Your score is still available above. You can retry the email copy or book a free fit call separately.`; }
+    } catch (err) { setEmailStatus(`${err.message} Your score is still available above. Your details are still here so you can retry the email copy.`, 'error'); }
     finally {
+      emailPending = false;
       submit.disabled = false; submit.textContent = 'Email my score';
+      submit.setAttribute?.('aria-busy', 'false');
+      form.setAttribute?.('aria-busy', 'false');
       window.turnstile?.reset?.();
     }
   });
@@ -176,6 +208,6 @@
     resultPanel.querySelector('[data-score-band]').textContent = result.band;
     resultPanel.querySelector('[data-score-copy]').textContent = result.summary;
     resultPanel.querySelector('[data-category-results]').innerHTML = result.categories.map(item => `<div class="result-row"><span>${item.name}</span><strong>${item.score}%</strong></div>`).join('');
-    resultPanel.querySelector('[data-followup-message]').textContent = 'Your score is based on your answers, not a verified review of your systems. No email or follow-up is required. Book the free fit call below when you are ready.';
+    resultPanel.querySelector('[data-followup-message]').textContent = 'This score is based on your answers.';
   }
 })();
