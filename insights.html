@@ -23,230 +23,16 @@
 <meta name="twitter:title" content="Insights on Revenue Attribution and Marketing ROI | N8iV Promotions" />
 <meta name="twitter:description" content="Revenue intelligence guides from N8iV Promotions on attribution, SEO strategy, social content, analytics reporting, and CRM-backed marketing decisions." />
 <meta name="twitter:image" content="https://www.n8ivpromotions.com/assets/n8iv-revenue-intelligence-social.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/assets/n8iv-promotions-app-icon.png" />
 <meta name="theme-color" content="#FFFFFF" />
-<link rel="stylesheet" href="/css/styles.css">
-<style>
-  /* Featured article card */
-  .featured-card {
-    background: var(--dark);
-    border: 1px solid var(--dark-border-2);
-    border-radius: var(--r-xl);
-    padding: 48px 52px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: center;
-  }
-  .featured-tag {
-    display: inline-flex;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--green);
-    background: var(--white);
-    border: 1px solid var(--light-grey);
-    padding: 5px 12px;
-    border-radius: 0;
-    margin-bottom: 20px;
-  }
-  .featured-headline {
-    font-size: clamp(24px, 3vw, 36px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    color: var(--on-dark);
-    margin: 0 0 20px;
-  }
-  .featured-meta {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    margin-bottom: 20px;
-    font-size: 13px;
-    color: var(--on-dark-2);
-  }
-  .featured-meta-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--on-dark-2);
-    flex-shrink: 0;
-  }
-  .featured-excerpt {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--on-dark-2);
-    margin-bottom: 28px;
-  }
-  .featured-link {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--green);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: gap 0.2s;
-  }
-  .featured-link:hover { gap: 10px; }
 
-  /* Featured visual side */
-  .featured-visual {
-    background: var(--dark-3);
-    border: 1px solid var(--dark-border-2);
-    border-radius: var(--r-xl);
-    padding: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .featured-visual-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--on-dark-2);
-    margin-bottom: 4px;
-  }
-  .featured-stat-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--dark-border);
-  }
-  .featured-stat-row:last-child { border-bottom: none; }
-  .featured-stat-row-label { font-size: 13px; color: var(--on-dark-2); font-family: var(--ff-mono); }
-  .featured-stat-row-val { font-size: 15px; font-weight: 700; font-family: var(--ff-mono); }
-  .featured-stat-row-val.up   { color: var(--green); }
-  .featured-stat-row-val.down { color: var(--red); }
-  .featured-stat-row-val.neutral { color: var(--on-dark); }
-
-  /* Article grid */
-  .article-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .article-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r-xl);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-  }
-  .article-card:hover {
-    border-color: var(--blue);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-  }
-  .article-cat {
-    display: inline-flex;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--blue);
-    background: var(--blue-light);
-    padding: 4px 10px;
-    border-radius: 0;
-    align-self: flex-start;
-  }
-  .article-card h3 {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    color: var(--ink);
-    margin: 0;
-  }
-  .article-meta {
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
-  .article-meta-sep { color: var(--border-2); }
-  .article-excerpt {
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--muted);
-    margin: 0;
-    flex: 1;
-  }
-  .article-link {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--blue);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: gap 0.2s;
-    margin-top: auto;
-  }
-  .article-link:hover { gap: 9px; }
-
-  /* Newsletter form */
-  .newsletter-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    max-width: 480px;
-    margin: 32px auto 0;
-  }
-  .newsletter-input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px 18px;
-    border: 1px solid var(--dark-border-2);
-    border-radius: var(--r-md);
-    background: var(--dark-3);
-    color: var(--on-dark);
-    font: inherit;
-    font-size: 15px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .newsletter-form .cf-turnstile { flex-basis: 100%; display: flex; justify-content: center; }
-  .newsletter-status { max-width: 480px; margin: 12px auto 0; }
-  .newsletter-status:empty { margin: 0; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-  .newsletter-input::placeholder { color: var(--on-dark-2); }
-  .newsletter-input:focus { border-color: var(--blue); }
-
-  @media (max-width: 1024px) {
-    .article-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 768px) {
-    .featured-card { grid-template-columns: 1fr; gap: 32px; padding: 32px; }
-    .featured-visual { display: none; }
-    .article-grid { grid-template-columns: 1fr; }
-    .newsletter-form { flex-direction: column; }
-    .newsletter-form .btn { justify-content: center; }
-  }
-</style>
-<script src="/js/motion-init.js"></script>
-<link rel="stylesheet" href="/css/saas.css">
-<link rel="stylesheet" href="/css/clarity-system.css">
-<link rel="stylesheet" href="/css/flow-pages.css">
-<link rel="stylesheet" href="/css/content-pages.css">
-
-<link rel="stylesheet" href="/css/type-space.css">
-<link rel="stylesheet" href="/css/content-type.css">
 <link rel="stylesheet" href="/css/conversion.css">
+<link rel="stylesheet" href="/css/reading.css">
 <script src="/js/conversion-config.js" defer></script>
 <script src="/js/conversion.js" defer></script>
 </head>
-<body class="n8iv-flow-page n8iv-content-page">
+<body class="reading-page n8iv-conversion">
 <a class="conversion-skip" href="#main">Skip to main content</a>
 <header class="conversion-header">
   <div class="conversion-shell conversion-header-inner">
@@ -255,233 +41,100 @@
     </a>
     <button class="conversion-menu-toggle" type="button" aria-expanded="false" aria-controls="conversion-navigation">
       <span>Menu</span>
-      <svg class="conversion-menu-open" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/homepage-icons.svg#list"></use></svg>
-      <svg class="conversion-menu-close" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/homepage-icons.svg#x"></use></svg>
+      <svg class="conversion-menu-open" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-actions.svg#menu"></use></svg>
+      <svg class="conversion-menu-close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-actions.svg#close"></use></svg>
     </button>
     <nav id="conversion-navigation" class="conversion-navigation" aria-label="Main navigation">
       <a href="/#how">How it works</a>
       <a href="/#price">Pricing</a>
       <a href="/#faq">FAQ</a>
     </nav>
-    <a class="conversion-button conversion-header-cta" href="/book" data-location="header">Book a fit call</a>
+    <a class="conversion-button conversion-header-cta" href="/book" data-location="header">Request a Fit Review</a>
   </div>
 </header>
 
-<main id="main" tabindex="-1">
-
-<!-- ════════════════════ HERO ════════════════════ -->
-<section class="hero">
-  <div class="hero-glow-1"></div>
-  <div class="hero-glow-2"></div>
-  <div class="wrap hero-content on-dark">
-    <div class="eyebrow reveal">Insights</div>
-    <h1 class="display-xl reveal stagger-1" style="max-width: 760px; margin: 0 0 24px;">
-      Revenue Intelligence<br>for Real Operators.
-    </h1>
-    <p class="hero-sub reveal stagger-2">
-      Practical thinking from N8iV Promotions on attribution, SEO, social content, analytics, and the reporting discipline needed to make better marketing decisions.
-    </p>
-  </div>
-</section>
-
-<!-- ════════════════════ FEATURED ARTICLE ════════════════════ -->
-<section class="section bg-surface">
-  <div class="wrap">
-    <div class="section-label reveal">
-      <div class="eyebrow">Featured</div>
+<main id="main" tabindex="-1" class="reading-shell">
+  <header class="reading-hero">
+    <h1>Revenue intelligence insights</h1>
+    <p class="reading-deck">Practical guides to tracing ad spend through your CRM to paid revenue, and using that evidence to decide where to invest next.</p>
+    <a class="reading-link" href="#articles">Browse articles <svg class="reading-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-actions.svg#right"></use></svg></a>
+  </header>
+  <section class="library-feature" aria-labelledby="featured-title">
+    <div>
+      <h2 id="featured-title">Featured article</h2>
+      <article class="library-entry">
+      <h3><a href="/insights/performance-marketing-done-guessing-revenue-proof">Performance Marketing Is Done Guessing. Agencies Need Revenue Proof.</a></h3>
+      <p class="reading-meta">Performance measurement · <time datetime="2026-07-08">July 8, 2026</time> · 8 min read</p>
+      <p>Performance marketing is moving beyond platform dashboards. Learn how agencies can connect campaigns, CRM data, attribution models, and closed revenue proof.</p>
+    </article>
     </div>
-
-    <div class="featured-card reveal stagger-1">
-      <!-- Left: text -->
-      <div>
-        <div class="featured-tag">Performance Measurement</div>
-        <h2 class="featured-headline"><a href="/insights/performance-marketing-done-guessing-revenue-proof">Performance Marketing Is Done Guessing. Agencies Need Revenue Proof.</a></h2>
-        <div class="featured-meta">
-          <span>July 8, 2026</span>
-          <span class="featured-meta-dot"></span>
-          <span>8 min read</span>
-        </div>
-        <p class="featured-excerpt">
-          Platform dashboards can show what happened inside a channel. Agencies need an owned decision layer that proves what moved pipeline and closed revenue.
-        </p>
-        <a href="/insights/performance-marketing-done-guessing-revenue-proof" class="featured-link">
-          Read Article
-          <svg class="n8iv-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-ui.svg#arrow-right"></use></svg>
-        </a>
-      </div>
-
-      <!-- Right: visual illustration -->
-      <div class="featured-visual">
-        <div class="featured-visual-label">Example: One Buyer Journey, Multiple Signals</div>
-        <div class="featured-stat-row">
-          <span class="featured-stat-row-label">Organic search</span>
-          <span class="featured-stat-row-val up">First touch</span>
-        </div>
-        <div class="featured-stat-row">
-          <span class="featured-stat-row-label">Social content</span>
-          <span class="featured-stat-row-val up">Assist</span>
-        </div>
-        <div class="featured-stat-row">
-          <span class="featured-stat-row-label">Paid search</span>
-          <span class="featured-stat-row-val up">Intent capture</span>
-        </div>
-        <div class="featured-stat-row">
-          <span class="featured-stat-row-label">HubSpot deal</span>
-          <span class="featured-stat-row-val neutral">Closed won</span>
-        </div>
-        <div class="featured-stat-row">
-          <span class="featured-stat-row-label">Attribution model</span>
-          <span class="featured-stat-row-val up">Revenue view</span>
-        </div>
-        <div style="margin-top: 4px; padding: 12px 14px; background: var(--white); border: 1px solid var(--light-grey); border-radius: var(--r-md);">
-          <div style="font-size: 12px; font-weight: 600; color: var(--green);">One report, one decision path</div>
-        </div>
-      </div>
+    <div class="library-example">
+      <h3>How one buyer journey shows up in a report</h3>
+      <dl class="reading-pairs">
+        <div><dt>Organic search</dt><dd>First touch</dd></div>
+        <div><dt>Social content</dt><dd>Assist</dd></div>
+        <div><dt>Paid search</dt><dd>Intent capture</dd></div>
+        <div><dt>HubSpot deal</dt><dd>Closed won</dd></div>
+        <div><dt>Attribution model</dt><dd>Revenue view</dd></div>
+      </dl>
     </div>
-  </div>
-</section>
-
-<!-- ════════════════════ ARTICLE GRID ════════════════════ -->
-<section class="section bg-page">
-  <div class="wrap">
-    <div class="section-label-inline reveal">
-      <div>
-        <div class="eyebrow">All Articles</div>
-        <h2 class="display-md" style="margin: 8px 0 0;">Revenue Intelligence Library</h2>
-      </div>
+  </section>
+  <section class="library-list" id="articles" aria-labelledby="articles-title">
+    <h2 id="articles-title">More articles</h2>
+    <div class="library-grid">
+    <article class="library-entry">
+      <h3><a href="/insights/payment-cleared-crm-deal-still-open">The payment cleared. Why is the deal still open?</a></h3>
+      <p class="reading-meta">Agency revenue intelligence · <time datetime="2026-12-01">December 1, 2026</time> · 3 min read</p>
+      <p>A stale CRM stage can make paid customers look like open pipeline. Reconcile payments and deals before you tell a client where to put their next ad dollar.</p>
+    </article>
+<article class="library-entry">
+      <h3><a href="/insights/agencies-optimizing-40-percent-of-the-funnel">Most Agencies Are Optimizing Only 40% of the Funnel</a></h3>
+      <p class="reading-meta">Agency revenue intelligence · <time datetime="2026-07-08">July 8, 2026</time> · 7 min read</p>
+      <p>Most agencies optimize traffic, engagement, and leads while missing the CRM, sales, and closed-revenue signals that reveal the rest of the funnel.</p>
+    </article>
+<article class="library-entry">
+      <h3><a href="/insights/search-console-revenue-led-seo-roadmap">How to Turn Search Console Data Into a Revenue-Led SEO Roadmap</a></h3>
+      <p class="reading-meta">SEO strategy · <time datetime="2026-04-14">April 14, 2026</time> · 5 min read</p>
+      <p>Turn Google Search Console data into a B2B SEO roadmap by connecting search demand, buyer intent, CRM evidence, and revenue outcomes.</p>
+    </article>
+<article class="library-entry">
+      <h3><a href="/insights/buyer-signals-content-pillars">Building Content Pillars From Buyer Signals Instead of Guesswork</a></h3>
+      <p class="reading-meta">Social content · <time datetime="2026-03-31">March 31, 2026</time> · 5 min read</p>
+      <p>Build B2B content pillars from buyer questions, objections, CRM evidence, search demand, and sales conversations instead of an arbitrary posting calendar.</p>
+    </article>
+<article class="library-entry">
+      <h3><a href="/insights/monthly-marketing-report-founders-need">The Monthly Marketing Report a Founder Actually Needs</a></h3>
+      <p class="reading-meta">Analytics · <time datetime="2026-03-18">March 18, 2026</time> · 4 min read</p>
+      <p>A practical monthly marketing report for founders: decisions, revenue evidence, pipeline movement, data-quality warnings, and next actions.</p>
+    </article>
+<article class="library-entry">
+      <h3><a href="/insights/productize-revenue-reporting-across-client-accounts">How Agencies Can Productize Revenue Reporting Across Client Accounts</a></h3>
+      <p class="reading-meta">Agency operations · <time datetime="2026-03-05">March 5, 2026</time> · 4 min read</p>
+      <p>A practical framework for agencies to standardize revenue reporting across clients without pretending every CRM, attribution model, and data source is identical.</p>
+    </article>
+<article class="library-entry">
+      <h3><a href="/insights/revenue-intelligence-stack-from-scratch">Building a Revenue Intelligence Stack From Scratch</a></h3>
+      <p class="reading-meta">Revenue intelligence · <time datetime="2026-02-20">February 20, 2026</time> · 5 min read</p>
+      <p>Build a practical B2B revenue intelligence stack across ad platforms, analytics, CRM, payment evidence, validation, attribution, and decision-ready reporting.</p>
+    </article>
     </div>
-
-    <div class="article-grid">
-      <div class="article-card reveal stagger-1">
-        <span class="article-cat">Agency Revenue Intelligence</span>
-        <h3><a href="/insights/payment-cleared-crm-deal-still-open">The payment cleared. Why is the deal still open?</a></h3>
-        <div class="article-meta"><time datetime="2026-12-01">December 1, 2026</time><span class="article-meta-sep">·</span><span>3 min read</span></div>
-        <p class="article-excerpt">A stale CRM stage can make paid customers look like open pipeline. Reconcile payments and deals before you tell a client where to put their next ad dollar.</p>
-        <a href="/insights/payment-cleared-crm-deal-still-open" class="article-link" aria-label="Read: The payment cleared. Why is the deal still open?">Read Article <svg class="n8iv-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-ui.svg#arrow-right"></use></svg></a>
-      </div>
-
-      <!-- Article 1 -->
-      <div class="article-card reveal stagger-1">
-        <span class="article-cat">Agency Revenue Intelligence</span>
-        <h3><a href="/insights/agencies-optimizing-40-percent-of-the-funnel">Most Agencies Are Optimizing Only 40% of the Funnel</a></h3>
-        <div class="article-meta">
-          <span>July 8, 2026</span>
-          <span class="article-meta-sep">·</span>
-          <span>7 min read</span>
-        </div>
-        <p class="article-excerpt">Traffic, engagement, and leads are only part of the story. The missing funnel lives in CRM movement, deal quality, follow-up, and closed-won revenue.</p>
-        <a href="/insights/agencies-optimizing-40-percent-of-the-funnel" class="article-link">
-          Read Article
-          <svg class="n8iv-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-ui.svg#arrow-right"></use></svg>
-        </a>
-      </div>
-
-      <!-- Article 2 -->
-      <div class="article-card reveal stagger-2">
-        <span class="article-cat">SEO Strategy</span>
-        <h3><a href="/insights/search-console-revenue-led-seo-roadmap">How to Turn Search Console Data Into a Revenue-Led SEO Roadmap</a></h3>
-        <div class="article-meta">
-          <span>April 14, 2026</span>
-          <span class="article-meta-sep">·</span>
-          <span>5 min read</span>
-        </div>
-        <p class="article-excerpt">Rankings alone do not tell you what to write next. The useful SEO roadmap connects demand, buyer intent, CRM source quality, and the pages that show up before qualified deals.</p>
-        <a href="/insights/search-console-revenue-led-seo-roadmap" class="article-link">
-          Read Article
-          <svg class="n8iv-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-ui.svg#arrow-right"></use></svg>
-        </a>
-      </div>
-
-      <!-- Article 3 -->
-      <div class="article-card reveal stagger-3">
-        <span class="article-cat">Social Content</span>
-        <h3><a href="/insights/buyer-signals-content-pillars">Building Content Pillars From Buyer Signals Instead of Guesswork</a></h3>
-        <div class="article-meta">
-          <span>March 31, 2026</span>
-          <span class="article-meta-sep">·</span>
-          <span>5 min read</span>
-        </div>
-        <p class="article-excerpt">Social content should test the questions, objections, and proof points your buyers care about. Revenue intelligence gives the calendar a smarter starting point.</p>
-        <a href="/insights/buyer-signals-content-pillars" class="article-link">
-          Read Article
-          <svg class="n8iv-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-ui.svg#arrow-right"></use></svg>
-        </a>
-      </div>
-
-      <!-- Article 4 -->
-      <div class="article-card reveal stagger-1">
-        <span class="article-cat">Analytics</span>
-        <h3><a href="/insights/monthly-marketing-report-founders-need">The Monthly Marketing Report a Founder Actually Needs</a></h3>
-        <div class="article-meta">
-          <span>March 18, 2026</span>
-          <span class="article-meta-sep">·</span>
-          <span>4 min read</span>
-        </div>
-        <p class="article-excerpt">A good report does more than recap activity. It explains what changed, what to fix, which bets to repeat, and where the data still cannot be trusted.</p>
-        <a href="/insights/monthly-marketing-report-founders-need" class="article-link">
-          Read Article
-          <svg class="n8iv-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-ui.svg#arrow-right"></use></svg>
-        </a>
-      </div>
-
-      <!-- Article 5 -->
-      <div class="article-card reveal stagger-2">
-        <span class="article-cat">Agency Ops</span>
-        <h3><a href="/insights/productize-revenue-reporting-across-client-accounts">How Agencies Can Productize Revenue Reporting Across Client Accounts</a></h3>
-        <div class="article-meta">
-          <span>March 5, 2026</span>
-          <span class="article-meta-sep">·</span>
-          <span>4 min read</span>
-        </div>
-        <p class="article-excerpt">Agency reporting breaks when every client has a different CRM, source setup, and data gap. A repeatable command center turns that mess into a manageable service line.</p>
-        <a href="/insights/productize-revenue-reporting-across-client-accounts" class="article-link">
-          Read Article
-          <svg class="n8iv-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-ui.svg#arrow-right"></use></svg>
-        </a>
-      </div>
-
-      <!-- Article 6 -->
-      <div class="article-card reveal stagger-3">
-        <span class="article-cat">Revenue Intelligence</span>
-        <h3><a href="/insights/revenue-intelligence-stack-from-scratch">Building a Revenue Intelligence Stack From Scratch</a></h3>
-        <div class="article-meta">
-          <span>Feb 20, 2026</span>
-          <span class="article-meta-sep">·</span>
-          <span>5 min read</span>
-        </div>
-        <p class="article-excerpt">The practical stack behind N8iV's attribution work: ad source ingestion, SEO signals, CRM deal data, optional payment enrichment, validation, attribution models, and client-ready reports.</p>
-        <a href="/insights/revenue-intelligence-stack-from-scratch" class="article-link">
-          Read Article
-          <svg class="n8iv-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="/assets/icons/n8iv-ui.svg#arrow-right"></use></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════ NEWSLETTER CTA ════════════════════ -->
-<section class="section bg-dark">
-  <div class="wrap on-dark" style="text-align: center;">
-    <div class="eyebrow reveal">Weekly Intelligence</div>
-    <h2 class="display-md reveal stagger-1" style="margin: 8px auto 0; max-width: 560px;">Revenue intelligence in your inbox.</h2>
-    <p class="lead reveal stagger-2" style="margin: 16px auto 0; max-width: 480px;">
-      Practical notes on SEO, social content, attribution, analytics reporting, and revenue visibility from the N8iV Promotions operating desk.
-    </p>
-    <form class="newsletter-form reveal stagger-3" action="/api/newsletter" method="post" data-newsletter-form>
-      <label for="newsletter-email" class="sr-only">Email address</label>
-      <input id="newsletter-email" class="newsletter-input" type="email" name="email" required maxlength="254" placeholder="your@email.com" autocomplete="email" />
-      <div class="sr-only" aria-hidden="true">
+  </section>
+  <section class="reading-invitation" aria-labelledby="newsletter-title">
+    <h2 id="newsletter-title">Revenue intelligence in your inbox</h2>
+    <p>Get practical notes on attribution, SEO, content and the reports that connect marketing decisions to revenue.</p>
+    <form class="newsletter-form" action="/api/newsletter" method="post" data-newsletter-form>
+      <label for="newsletter-email">Email address</label>
+      <input id="newsletter-email" class="newsletter-input" type="email" name="email" required maxlength="254" autocomplete="email" />
+      <div class="visually-hidden" aria-hidden="true">
         <label for="newsletter-website">Website</label>
         <input id="newsletter-website" name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
-      <button type="submit" class="btn btn-primary btn-lg">Subscribe</button>
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAEEjtLJdIz5stw6H" data-appearance="interaction-only"></div>
+      <button type="submit" class="reading-submit">Subscribe</button>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAEEjtLJdIz5stw6H" data-appearance="interaction-only" data-size="compact"></div>
     </form>
-    <p id="newsletter-status" class="form-status newsletter-status" role="status" aria-live="polite"></p>
-    <p class="body-sm reveal stagger-4" style="color: var(--on-dark-2); margin-top: 16px;">No spam. Unsubscribe any time. We don't sell your data.</p>
-  </div>
-</section>
-
+    <p id="newsletter-status" class="form-status newsletter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="reading-meta">Unsubscribe any time. We don't sell your data.</p>
+  </section>
 </main>
 
 
