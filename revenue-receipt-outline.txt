@@ -1,12 +1,12 @@
 N8iV Promotions | Revenue Receipt outline
 
-Example of the one-page Revenue Receipt from the $750 agency attribution pilot.
+Example outline for the founder-reviewed, one-page Revenue Receipt from the one-time $750 agency attribution pilot.
 
 1. Client and decision
 Name one client and the budget question their agency wants to answer.
 
 2. Month and sources
-Identify one completed month. Record the read-only Meta Ads spend, HubSpot deals and Stripe payments reviewed for that client.
+Identify one completed month and the records the client authorized for read-only review. List the Meta Ads spend, HubSpot deals and Stripe payments covered.
 
 3. Spend, deals and payments
 Show spend, closed-won deal value and collected payments separately. Account for refunds, duplicates and payments that fall outside the selected month.
@@ -18,7 +18,7 @@ Show how a campaign connects to a deal and how that deal connects to a payment. 
 List unmatched or excluded records and the reason. A match shows a recorded connection. It cannot establish what would have happened without the ad.
 
 6. Budget decision
-State what the records support, what remains uncertain and what the agency can check before changing spend.
+Give one next step the records support. Explain what remains uncertain before the client changes spend.
 
 Request a free 30-minute Fit Review for one client
 https://www.n8ivpromotions.com/book

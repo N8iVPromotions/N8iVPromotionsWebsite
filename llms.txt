@@ -1,20 +1,24 @@
 # N8iV Promotions
 
-> N8iV Promotions LLC helps marketing agencies show clients which ads can be traced to paying customers. It reconciles ad spend, CRM deals, and payment records into a written Revenue Receipt. Founder: Zajen McArton. Based in Scottsdale, AZ.
+> N8iV Promotions LLC helps performance agencies trace a client’s Meta Ads spend through HubSpot deals to Stripe payments before a budget review. Founded by Zajen McArton. Based in Scottsdale, AZ.
 
-The entry offer is a one-time $750 attribution pilot: one agency client, one completed month, comparing Meta Ads spend, HubSpot deals, and Stripe payments. Access is read-only. It starts with a free 30-minute Fit Review call.
+The free 30-minute Fit Review covers one client’s budget question. A written Fit Summary follows within 48 hours after the call.
+
+The optional one-time $750 attribution pilot covers one agency client and one completed month of records. Payment is due after signing the written scope, and the client authorizes read-only access. The founder reviews the one-page Revenue Receipt, which identifies traced payments, unresolved or excluded records, and one next step supported by the evidence. The parties agree on a delivery date after checking the records.
 
 ## Offer
 
 - [Home](https://www.n8ivpromotions.com/): What the service does, how it works, pricing, and common questions
-- [$750 agency attribution pilot](https://www.n8ivpromotions.com/pilot): Scope, deliverables, and the three steps of the pilot
-- [Agency Fit Review](https://www.n8ivpromotions.com/book): Book the free 30-minute call
+- [$750 agency attribution pilot](https://www.n8ivpromotions.com/pilot): Scope, deliverables, and an illustrative Revenue Receipt
+- [Agency Fit Review](https://www.n8ivpromotions.com/book): Choose a time for the free call on HubSpot
+- [Revenue Receipt outline](https://www.n8ivpromotions.com/revenue-receipt-outline.txt): Plain-text example of the report structure
 - [Client attribution self-audit](https://www.n8ivpromotions.com/revenue-self-audit): Free 15-question self-assessment of one client’s attribution practices, with scores in five areas
 
 ## Insights
 
+- [Insights](https://www.n8ivpromotions.com/insights): Browse all agency attribution articles
 - [The payment cleared. Why is the deal still open?](https://www.n8ivpromotions.com/insights/payment-cleared-crm-deal-still-open): Reconciling payments against stale CRM deal stages before a budget decision
-- [Performance Marketing Is Done Guessing](https://www.n8ivpromotions.com/insights/performance-marketing-done-guessing-revenue-proof): Why agencies need closed-revenue proof beyond platform dashboards
+- [Performance Marketing Is Done Guessing. Agencies Need Revenue Proof.](https://www.n8ivpromotions.com/insights/performance-marketing-done-guessing-revenue-proof): How agencies can check campaign reports against client deal and payment records
 - [What agency dashboards miss after the lead](https://www.n8ivpromotions.com/insights/agencies-optimizing-40-percent-of-the-funnel): How to follow a client’s leads into CRM deals and payments
 - [How Agencies Can Productize Revenue Reporting Across Client Accounts](https://www.n8ivpromotions.com/insights/productize-revenue-reporting-across-client-accounts): Standardizing revenue reporting without assuming every client stack is identical
 - [The Monthly Marketing Report a Founder Actually Needs](https://www.n8ivpromotions.com/insights/monthly-marketing-report-founders-need): Decisions, revenue evidence, pipeline movement, and data-quality warnings
