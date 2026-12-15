@@ -29,3 +29,19 @@ test('each HTML document has a unique title and a single, descriptive search sni
     }
   }
 });
+
+test('public contact details and search metadata give only a city-level location', () => {
+  const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  for (const file of ['privacy.html', 'terms.html']) {
+    assert.match(read(file), /N8iV Promotions LLC<br>Scottsdale, AZ<br>/, file);
+  }
+  for (const file of ['index.html', 'pilot.html']) {
+    const scripts = Array.from(read(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
+    const nodes = scripts.flatMap(match => JSON.parse(match[1])['@graph'] || []);
+    const organization = nodes.find(node => node['@type'] === 'Organization');
+    assert.deepEqual(organization?.address, {
+      '@type': 'PostalAddress', addressLocality: 'Scottsdale', addressRegion: 'AZ', addressCountry: 'US'
+    }, file);
+  }
+  assert.match(read('llms.txt'), /Based in Scottsdale, AZ\./);
+});

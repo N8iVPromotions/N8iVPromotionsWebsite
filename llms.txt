@@ -1,6 +1,6 @@
 # N8iV Promotions
 
-> N8iV Promotions LLC helps marketing agencies show clients which ads can be traced to paying customers. It reconciles ad spend, CRM deals, and payment records into a written Revenue Receipt. Founder: Zajen McArton. Based in Scottsdale, Arizona.
+> N8iV Promotions LLC helps marketing agencies show clients which ads can be traced to paying customers. It reconciles ad spend, CRM deals, and payment records into a written Revenue Receipt. Founder: Zajen McArton. Based in Scottsdale, AZ.
 
 The entry offer is a one-time $750 attribution pilot: one agency client, one completed month, comparing Meta Ads spend, HubSpot deals, and Stripe payments. Access is read-only. It starts with a free 30-minute Fit Review call.
 
