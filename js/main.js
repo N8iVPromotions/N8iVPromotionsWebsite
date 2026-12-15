@@ -196,18 +196,22 @@
   const status = document.getElementById('audit-form-status');
   const button = form.querySelector('button[type="submit"]');
   const buttonHtml = button?.innerHTML || '';
+  let requestPending = false;
 
   function setStatus(message, type) {
     if (!status) return;
     status.textContent = message;
     status.className = 'form-status' + (type ? ' ' + type : '');
+    status.setAttribute?.('data-feedback-state', type || (message ? 'pending' : 'idle'));
+    form.setAttribute('data-submission-state', type || (message ? 'submitting' : 'idle'));
   }
 
   function setPending(pending) {
+    requestPending = pending;
+    form.setAttribute('aria-busy', String(pending));
     if (!button) return;
     button.disabled = pending;
     button.setAttribute('aria-busy', String(pending));
-    form.setAttribute('aria-busy', String(pending));
     button.style.opacity = pending ? '0.75' : '';
     button.innerHTML = pending ? 'Sending&hellip;' : buttonHtml;
   }
@@ -268,7 +272,7 @@
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-
+    if (requestPending) return;
     if (!form.reportValidity()) return;
 
     saveDraft();
@@ -285,7 +289,7 @@
       return;
     }
     tokenWaits = 0; // a token is here: the next wait (after reset) starts with the grace again
-    Object.assign(data, window.N8iVAttribution?.getPayload?.() || {});
+    try { Object.assign(data, window.N8iVAttribution?.getPayload?.() || {}); } catch (_) {}
     let hubspotOptOut = false;
     try { hubspotOptOut = localStorage.getItem('n8iv_ga_opt_out') === '1'; } catch (e) {}
     if (hubspotOptOut) {
@@ -330,12 +334,10 @@
       if (result.ok !== true) throw new Error('The response did not confirm delivery.');
       form.reset();
       clearDraft();
-      window.N8iVAttribution?.track?.('contact_request_sent', {
-        form: 'contact_request'
-      });
+      try { window.N8iVAttribution?.track?.('contact_request_sent', { form: 'contact_request' }); } catch (_) {}
       // Google Ads imports this GA4 event as the lead conversion, so it fires
       // only after the server confirms delivery. ga-init.js honours the opt-out.
-      window.gtag?.('event', 'generate_lead', { form_id: 'contact_request' });
+      try { window.gtag?.('event', 'generate_lead', { form_id: 'contact_request' }); } catch (_) {}
       setStatus('Your request was sent. Expect a reply within 1 business day.', 'success');
       showDone();
       try {
@@ -361,26 +363,39 @@
 
   const status = document.getElementById('newsletter-status');
   const button = form.querySelector('button[type="submit"]');
+  const buttonHtml = button?.innerHTML || 'Subscribe';
   const GENERIC_ERROR = 'We could not add you to the list. Please try again in a moment.';
+  let newsletterPending = false;
 
   function setStatus(message, type) {
     if (!status) return;
     status.textContent = message;
     status.className = 'form-status newsletter-status' + (type ? ' ' + type : '');
+    status.setAttribute?.('data-feedback-state', type || (message ? 'pending' : 'idle'));
+    form.setAttribute('data-submission-state', type || (message ? 'submitting' : 'idle'));
+  }
+
+  function setPending(pending) {
+    newsletterPending = pending;
+    form.setAttribute('aria-busy', String(pending));
+    if (!button) return;
+    button.disabled = pending;
+    button.setAttribute('aria-busy', String(pending));
+    button.innerHTML = pending ? 'Subscribing...' : buttonHtml;
   }
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (newsletterPending) return;
     if (!form.reportValidity()) return;
 
     const data = Object.fromEntries(new FormData(form).entries());
     if (!data['cf-turnstile-response']) {
-      setStatus('Still checking that you are human. Try again in a moment.', 'error');
+      setStatus('The human check is not ready. Try again in a moment. If it does not load, reload this page. Your email is still here.', 'error');
       return;
     }
 
-    button.disabled = true;
-    form.setAttribute('aria-busy', 'true');
+    setPending(true);
     setStatus('Subscribing...', '');
     let message = GENERIC_ERROR;
 
@@ -391,13 +406,13 @@
         body: JSON.stringify(data),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
+      if (!response.ok || result.ok !== true) {
         if (result.error) message = result.error;
         throw new Error(message);
       }
 
       form.reset();
-      window.N8iVAttribution?.track?.('newsletter_signup', { form: 'insights_newsletter' });
+      try { window.N8iVAttribution?.track?.('newsletter_signup', { form: 'insights_newsletter' }); } catch (_) {}
       setStatus("You're subscribed. Watch your inbox for the next issue.", 'success');
       try {
         window.n8iv?.('identify', data.email);
@@ -405,12 +420,11 @@
       } catch (_) { /* Tracking must not affect a confirmed submission. */ }
     } catch (error) {
       console.error(error);
-      setStatus(message, 'error');
+      setStatus(`${message} Your email is still here. Check your connection and try again.`, 'error');
     } finally {
+      setPending(false);
       // Turnstile tokens are single-use; fetch a fresh one for the next submit.
       window.turnstile?.reset?.();
-      button.disabled = false;
-      form.setAttribute('aria-busy', 'false');
     }
   });
 })();
@@ -427,8 +441,8 @@
     try { result = JSON.parse(sessionStorage.getItem('n8iv_self_audit_result') || 'null'); } catch (e) {}
     const title = context.querySelector('strong');
     const note = context.querySelector('span');
-    if (title) title.textContent = result ? `Your Revenue Self-Audit score: ${result.score}/100 (${result.band}).` : 'You came from the Revenue Self-Audit.';
-    if (note) note.textContent = 'Your score is context for the review, not a verified attribution result. Add or confirm your details to request a free Fit Review. Your written Fit Summary follows within 48 hours after the completed review.';
+    if (title) title.textContent = result ? `Your self-audit score is ${result.score}/100.` : 'Your client self-audit';
+    if (note) note.textContent = 'Bring this score to your free Fit Review. You’ll receive a written summary within 48 hours after the call.';
     context.hidden = false;
     if (source) source.value = result ? `N8iV Revenue Self-Audit → Fit Review (score ${result.score}/100)` : 'N8iV Revenue Self-Audit → Fit Review';
     return;

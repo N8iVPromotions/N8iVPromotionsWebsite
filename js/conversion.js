@@ -106,14 +106,60 @@
     preserveBookingQuery(link);
     preserveCalendarQuery(link);
   });
+  // The calendar is an external handoff, not an on-site booking confirmation.
+  const calendarLink = document.querySelector('[data-meetings-direct]');
+  const handoffStatus = document.getElementById('booking-handoff-status');
+  const calendarLabel = calendarLink?.textContent?.trim() || 'Request a Fit Review';
+  let handoffTimer;
+  function resetCalendarHandoff(message = '') {
+    if (!calendarLink) return;
+    calendarLink.textContent = calendarLabel;
+    calendarLink.setAttribute('aria-busy', 'false');
+    calendarLink.setAttribute('data-handoff-state', 'idle');
+    if (handoffStatus) {
+      handoffStatus.textContent = message;
+      handoffStatus.setAttribute('data-feedback-state', 'idle');
+    }
+    if (handoffTimer) window.clearTimeout?.(handoffTimer);
+  }
+  function beginCalendarHandoff(event) {
+    if (!calendarLink || event.defaultPrevented || (event.button != null && event.button !== 0) ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    calendarLink.textContent = 'Opening calendar...';
+    calendarLink.setAttribute('aria-busy', 'true');
+    calendarLink.setAttribute('data-handoff-state', 'opening');
+    if (handoffStatus) {
+      handoffStatus.textContent = 'Opening HubSpot. Nothing is booked until you complete your request and HubSpot confirms it.';
+      handoffStatus.setAttribute('data-feedback-state', 'pending');
+    }
+    if (handoffTimer) window.clearTimeout?.(handoffTimer);
+    handoffTimer = window.setTimeout?.(() => {
+      resetCalendarHandoff('If the calendar did not open, try the link again or email Zajen below. No booking has been confirmed on this page.');
+    }, 8000);
+  }
+  window.addEventListener?.('pageshow', () => resetCalendarHandoff());
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link || link.getAttribute('href').startsWith('#')) return;
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (href === '#fit-review-calendar' && link.matches('.conversion-header-cta')) {
+      track('cta_click', { location: 'header' });
+      const control = document.getElementById('fit-review-calendar');
+      if (control && !event.defaultPrevented && (event.button == null || event.button === 0) &&
+          !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        control.scrollIntoView({ block: 'center', behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth' });
+        control.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (!href || href.startsWith('#')) return;
     preserveBookingQuery(link);
     try {
       const url = new URL(link.getAttribute('href'), window.location.href);
       if (link.matches('[data-meetings-direct]') && url.origin + url.pathname === reviewCalendarUrl) {
         track('cta_click', { location: 'book_calendar' });
+        beginCalendarHandoff(event);
         return;
       }
       if (url.origin !== window.location.origin) return;

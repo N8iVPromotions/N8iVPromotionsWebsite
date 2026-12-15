@@ -92,11 +92,11 @@ async function sendEmails(submission, result) {
   const consent = submission.followUpConsent ? 'YES, follow-up permitted' : 'NO, do not follow up';
   const categoryText = result.categories.map(item => `${item.name}: ${item.score}%`).join('\n');
   const answerText = submission.answers.map((answer, index) => `${index + 1}. ${QUESTION_LABELS[index]}: ${ANSWER_LABELS[answer]} (${answer}/3)`).join('\n');
-  const ownerText = `New Revenue Receipt Self-Audit\n\nName: ${submission.name}\nEmail: ${submission.email}\nCompany: ${submission.company}\nFollow-up consent: ${consent}\nConversion page: ${submission.conversionPage || 'Not captured'}\nSubmitted: ${submission.submittedAt}\n\nFirst-touch attribution\n${formatTouch(submission.attribution.firstTouch)}\n\nLatest-touch attribution\n${formatTouch(submission.attribution.latestTouch)}\n\nScore: ${result.score}/100 (${result.band})\n\nCategory results\n${categoryText}\n\nAll responses\n${answerText}`;
-  const visitorText = `Hi ${submission.name},\n\nYour N8iV Revenue Receipt score is ${result.score}/100: ${result.band}.\n\n${result.summary}\n\n${categoryText}\n\nYou ${submission.followUpConsent ? 'agreed' : 'did not agree'} to follow-up from N8iV Promotions.\n\nN8iV Promotions`;
+  const ownerText = `Client attribution self-audit\n\nName: ${submission.name}\nEmail: ${submission.email}\nCompany: ${submission.company}\nFollow-up consent: ${consent}\nConversion page: ${submission.conversionPage || 'Not captured'}\nSubmitted: ${submission.submittedAt}\n\nFirst-touch attribution\n${formatTouch(submission.attribution.firstTouch)}\n\nLatest-touch attribution\n${formatTouch(submission.attribution.latestTouch)}\n\nSelf-reported score: ${result.score}/100 (${result.label})\n\nCategory results\n${categoryText}\n\nAll responses\n${answerText}`;
+  const visitorText = `Hi ${submission.name},\n\nYour client self-audit score is ${result.score}/100: ${result.label}.\n\n${result.summary}\n\n${categoryText}\n\nYou ${submission.followUpConsent ? 'agreed' : 'did not agree'} to follow-up from N8iV Promotions.\n\nN8iV Promotions`;
   await sendEmail({ to: TO_EMAIL, replyTo: submission.email, subject: `[Self-Audit ${result.score}/100] ${submission.company} · ${consent}`, text: ownerText });
   try {
-    await sendEmail({ to: submission.email, replyTo: TO_EMAIL, subject: `Your Revenue Receipt score: ${result.score}/100`, text: visitorText });
+    await sendEmail({ to: submission.email, replyTo: TO_EMAIL, subject: `Your client self-audit score: ${result.score}/100`, text: visitorText });
     return true;
   } catch (error) {
     console.error('Visitor result email failed after owner notification:', error);

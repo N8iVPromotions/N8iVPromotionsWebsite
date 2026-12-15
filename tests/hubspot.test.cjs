@@ -29,7 +29,7 @@ function setup(t, { failHubspot, failOwner, failNotice, failVisitor, verified = 
       return { ok: !failHubspot, status: failHubspot ? 500 : 200 };
     }
     assert.equal(url, 'https://api.resend.com/emails');
-    const failed = body.subject === 'HubSpot handoff failed' ? failNotice : body.subject.startsWith('Your Revenue') ? failVisitor : failOwner;
+    const failed = body.subject === 'HubSpot handoff failed' ? failNotice : body.to.includes('jane@example.invalid') ? failVisitor : failOwner;
     return { ok: !failed, status: failed ? 500 : 200, text: async () => 'provider failure' };
   });
   return { calls, logs };
@@ -49,6 +49,13 @@ for (const kind of ['audit', 'self']) {
   test(`${kind}: handoff fields, context, and ordering`, async t => {
     const { calls } = setup(t); const res = await invoke(kind);
     assert.equal(res.code, 200);
+    if (kind === 'self') {
+      assert.equal(res.body.band, 'Connected, with material gaps');
+      assert.equal(res.body.label, 'Moderate reported coverage');
+      const scoreEmail = calls.find(c => c.body?.to?.includes('jane@example.invalid')).body;
+      assert.match(scoreEmail.subject, /self-audit score: 67\/100/);
+      assert.ok(scoreEmail.text.includes(res.body.label));
+    }
     const hs = calls.find(c => c.url.includes('api.hsforms.com'));
     assert.equal(hs.url, 'https://api.hsforms.com/submissions/v3/integration/submit/245566926/49fb0c89-a865-4f99-85bf-91de60556c61');
     const expected = kind === 'audit' ? { email: 'jane@example.invalid', firstname: 'Jane', lastname: 'Doe', company: 'Example', message: 'Help with attribution' } : { email: 'jane@example.invalid', firstname: 'Jane Doe', company: 'Example', message: 'Revenue Self-Audit score 67/100' };

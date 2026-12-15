@@ -24,6 +24,11 @@ test('paid visitors see the price and booking action before the receipt', () => 
   assert.ok(footer, 'The pilot has a legal footer');
   assert.deepEqual(Array.from(footer[1].matchAll(/href="([^"]+)"/g), m => m[1]), ['/privacy', '/terms']);
   assert.match(pilot, /data-location="pilot_sticky"/);
+  for (const page of [homepage, pilot]) {
+    const actions = Array.from(page.matchAll(/<a\b[^>]*class="[^"]*\bconversion-button\b[^"]*"[^>]*href="\/book"[^>]*>([\s\S]*?)<\/a>/g), m => m[1].trim());
+    assert.ok(actions.length > 0);
+    assert.ok(actions.every(label => label === 'Request a Fit Review'), 'All primary booking actions use the same label');
+  }
 });
 
 test('both receipts clearly identify the illustrative data and optional quote', () => {
@@ -35,6 +40,14 @@ test('both receipts clearly identify the illustrative data and optional quote', 
     assert.doesNotMatch(page, /\[TODO: X\]|Proven return/i);
     assert.match(page, /Payments linked to Meta/);
     assert.match(page, /Payments still unresolved/);
+    const receipt = page.match(/<figure\b(?=[^>]*class="[^"]*conversion-receipt)[^>]*>([\s\S]*?)<\/figure>/)?.[1];
+    assert.ok(receipt);
+    assert.match(receipt, /<img\b[^>]*src="\/assets\/logos\/official\/stripe\.svg"[^>]*alt="Stripe"[^>]*> payments reviewed/i);
+    const nextStep = receipt.match(/<p class="conversion-receipt-next">([\s\S]*?)<\/p>/)?.[1];
+    assert.ok(nextStep, 'The sample includes a next step');
+    assert.match(nextStep, /Next step/);
+    assert.match(nextStep, /\$4,450/);
+    assert.match(nextStep, /missing deal links/);
   }
 });
 
@@ -47,8 +60,14 @@ test('the three primary routes use the booking destination and sentence punctuat
   }
   assert.match(booking, /Request a free agency Fit Review/);
   assert.match(booking, /Email Zajen to request a time/);
-  assert.match(homepage, /Revenue attribution for performance agencies/);
+  assert.match(homepage, /We help agencies match Meta ads to HubSpot deals and Stripe payments/);
   assert.match(pilot, /the \$750 pilot fee is credited to your first month/);
+});
+
+test('booking copy stays consistent across landing pages and their old entry points', () => {
+  for (const file of ['index.html', 'book.html', 'pilot.html', 'start.html', 'services.html', 'about.html', 'case-studies.html', 'contact.html', 'b2b-attribution-pilot.html']) {
+    assert.doesNotMatch(read(file), /no[\s-]+sales[\s-]+call|no call (?:is )?(?:required|needed)/i, file);
+  }
 });
 
 test('legacy routes use HTTP 301 and only indexable pages appear in the sitemap', () => {
@@ -80,8 +99,8 @@ test('the self-audit is optional and shown only in the home footer', () => {
 });
 
 test('the Fit Review links directly to the verified calendar without embedding it', () => {
-  assert.match(booking, /href="https:\/\/meetings-na2\.hubspot\.com\/zajen\/agency-fit-review" data-meetings-direct[^>]*>Choose a time<\/a>/);
-  assert.match(booking, /Book 30 minutes on the HubSpot calendar/);
+  assert.match(booking, /href="https:\/\/meetings-na2\.hubspot\.com\/zajen\/agency-fit-review" data-meetings-direct[^>]*>Request a Fit Review<\/a>/);
+  assert.match(booking, /Your Fit Review is booked only when HubSpot confirms it/);
   assert.match(booking, /referrerpolicy="no-referrer"/);
   assert.doesNotMatch(booking, /calendar\.app\.google|Select 30 mins/i);
   assert.doesNotMatch(booking, /<iframe|data-meetings-embed|MeetingsEmbedCode/i);
@@ -122,4 +141,27 @@ test('the calendar handoff carries only UTM tags to HubSpot and counts a click, 
   assert.equal(events.length, 0);
   handlers.click({ target: link });
   assert.equal(JSON.stringify(events), JSON.stringify([['event', { name: 'cta_click', data: { location: 'book_calendar' } }]]));
+});
+
+
+test('call summaries and paid Receipt delivery have distinct, consistent terms', () => {
+  for (const page of [homepage, pilot, booking]) {
+    assert.match(page, /free 30-minute (?:call|Fit Review)/i);
+    assert.match(page, /Fit Summary within 48 hours after the call/);
+    assert.match(page, /we agree on (?:a delivery date|Receipt delivery) after checking the records/i);
+    assert.match(page, /\$750/);
+    assert.match(page, /(?:payment is due after (?:you sign|signing)|pay after signing the written scope)/i);
+    assert.doesNotMatch(page, /(?:Revenue Receipt|report)[^.<>]{0,100}within 48 hours/i);
+    assert.doesNotMatch(page, /what is proven|a clear answer|a clear next budget decision/i);
+  }
+});
+
+test('homepage FAQ structured answers match the visible evidence and commercial terms', () => {
+  const scripts = Array.from(homepage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), match => JSON.parse(match[1]));
+  const schema = scripts.find(item => item['@type'] === 'FAQPage');
+  assert.ok(schema);
+  const visible = new Map(Array.from(homepage.matchAll(/<details><summary>([^<]+)<\/summary><p>([^<]+)<\/p><\/details>/g), match => [match[1], match[2]]));
+  for (const question of schema.mainEntity) {
+    assert.equal(question.acceptedAnswer.text, visible.get(question.name), question.name);
+  }
 });
