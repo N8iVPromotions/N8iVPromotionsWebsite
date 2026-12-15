@@ -9,13 +9,13 @@ The entry offer is a one-time $750 attribution pilot: one agency client, one com
 - [Home](https://www.n8ivpromotions.com/): What the service does, how it works, pricing, and common questions
 - [$750 agency attribution pilot](https://www.n8ivpromotions.com/pilot): Scope, deliverables, and the three steps of the pilot
 - [Agency Fit Review](https://www.n8ivpromotions.com/book): Book the free 30-minute call
-- [Revenue Receipt self-audit](https://www.n8ivpromotions.com/revenue-self-audit): Free 15-question score of how well marketing connects ad spend, CRM deals, and closed revenue
+- [Client attribution self-audit](https://www.n8ivpromotions.com/revenue-self-audit): Free 15-question self-assessment of one client’s attribution practices, with scores in five areas
 
 ## Insights
 
 - [The payment cleared. Why is the deal still open?](https://www.n8ivpromotions.com/insights/payment-cleared-crm-deal-still-open): Reconciling payments against stale CRM deal stages before a budget decision
 - [Performance Marketing Is Done Guessing](https://www.n8ivpromotions.com/insights/performance-marketing-done-guessing-revenue-proof): Why agencies need closed-revenue proof beyond platform dashboards
-- [Most Agencies Are Optimizing Only 40% of the Funnel](https://www.n8ivpromotions.com/insights/agencies-optimizing-40-percent-of-the-funnel): The CRM, sales, and closed-revenue signals most agency reporting misses
+- [What agency dashboards miss after the lead](https://www.n8ivpromotions.com/insights/agencies-optimizing-40-percent-of-the-funnel): How to follow a client’s leads into CRM deals and payments
 - [How Agencies Can Productize Revenue Reporting Across Client Accounts](https://www.n8ivpromotions.com/insights/productize-revenue-reporting-across-client-accounts): Standardizing revenue reporting without assuming every client stack is identical
 - [The Monthly Marketing Report a Founder Actually Needs](https://www.n8ivpromotions.com/insights/monthly-marketing-report-founders-need): Decisions, revenue evidence, pipeline movement, and data-quality warnings
 - [Building a Revenue Intelligence Stack From Scratch](https://www.n8ivpromotions.com/insights/revenue-intelligence-stack-from-scratch): Ad platforms, analytics, CRM, payment evidence, validation, and reporting

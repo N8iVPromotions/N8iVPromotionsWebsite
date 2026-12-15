@@ -69,6 +69,8 @@ test('the sole hero portrait uses optimized responsive assets with loading prior
 
 test('the portrait hero keeps a real booking action and the illustrative Receipt remains below it', () => {
   assert.ok(hero);
+  assert.match(hero[1], /<h1 id="home-title">Revenue Deserves A Receipt<\/h1>/);
+  assert.match(hero[1], /We help agencies match Meta ads to HubSpot deals and Stripe payments/);
   assert.match(hero[1], /<a\b[^>]*href="\/book"[^>]*data-location="home_hero"[^>]*>Request a Fit Review<\/a>/);
   assert.doesNotMatch(hero[1], /\bconversion-receipt\b/, 'The Receipt does not compete with the portrait inside the hero');
   const afterHero = html.slice(hero.index + hero[0].length);

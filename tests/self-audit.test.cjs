@@ -25,6 +25,10 @@ test('shared scoring covers bands and rejects incomplete/invalid answers',()=>{
 });
 test('15 answers show score without contact, requests, or Lead; handoff contains no personal details',()=>{
  const f=fixture();f.start();for(let i=0;i<5;i++)f.click();assert.equal(f.nodes.get('[data-result-panel] [data-score]').textContent,67);assert.equal(f.requests(),0);assert.equal(f.leads(),0);const handoff=JSON.parse(f.storage.get('n8iv_fit_review_draft'));assert.equal(handoff.email,'');assert.match(handoff.challenge,/67\/100/);
+ const saved=JSON.parse(f.storage.get('n8iv_self_audit_result'));
+ assert.equal(saved.band,'Connected, with material gaps');
+ assert.equal(saved.label,'Moderate reported coverage');
+ assert.equal(f.nodes.get('[data-result-panel] [data-score-band]').textContent,saved.label);
 });
 test('missing answer prevents result',()=>{const f=fixture({answers:[undefined,...Array(14).fill(2)]});f.start();f.click();assert.match(f.nodes.get('panel0 [data-step-error]').textContent,/Choose/);assert.equal(f.storage.has('n8iv_self_audit_result'),false)});
 test('email failure preserves already visible result and no conversion',async()=>{const f=fixture({failEmail:true});f.start();for(let i=0;i<5;i++)f.click();f.fields.set('name','Test');f.fields.set('email','test@example.invalid');f.fields.set('company','Test');await f.submit();assert.equal(f.requests(),1);assert.equal(f.nodes.get('[data-result-panel] [data-score]').textContent,67);assert.match(f.nodes.get('[data-audit-error]').textContent,/still available/);assert.equal(f.leads(),0)});

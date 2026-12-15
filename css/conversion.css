@@ -133,7 +133,9 @@ body:is(.conversion-home,.conversion-pilot,.conversion-book) {
   max-width:16ch;color:var(--conversion-ink);
   font:400 clamp(40px,4.75vw,76px)/1.04 var(--conversion-display);letter-spacing:-.05em;text-wrap:balance;
 }
-.conversion-hero-actions {margin-top:32px;}
+.conversion-hero-subhead {max-width:46ch;margin-top:16px!important;color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);}
+.conversion-hero-actions {display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:24px;}
+.conversion-hero-call-note {color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);}
 .conversion-home-sample {padding-block:var(--conversion-section-space);scroll-margin-top:var(--home-header);background:var(--conversion-soft);}
 .conversion-sample-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(40px,6vw,96px);}
 .conversion-sample-layout .conversion-section-title {max-width:19ch;}
@@ -152,13 +154,16 @@ body:is(.conversion-home,.conversion-pilot,.conversion-book) {
 .conversion-receipt-lines {display:grid;gap:20px;padding-block:28px;}
 .conversion-receipt-lines>div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;}
 .conversion-receipt-lines dt {font:400 16px/24px var(--conversion-body);}
+.conversion-source-wordmark {display:inline-block;vertical-align:middle;width:48px;height:20px;margin-inline-end:4px;}
 .conversion-receipt-lines dd {font:500 18px/28px var(--conversion-body);white-space:nowrap;}
 .conversion-receipt-unmatched {color:var(--conversion-graphite);}
 .conversion-receipt-total {padding-top:24px;border-top:1px dashed var(--conversion-stone);}
 .conversion-receipt-total>div {display:grid;gap:8px;}
 .conversion-receipt-total dt {font:500 16px/24px var(--conversion-body);}
 .conversion-receipt-total dd {font:400 44px/48px var(--conversion-display);letter-spacing:-.04em;white-space:nowrap;}
-.conversion-receipt figcaption {margin-top:20px;color:var(--conversion-graphite);font:400 14px/20px var(--conversion-body);}
+.conversion-receipt-next {margin-top:20px!important;font:400 16px/24px var(--conversion-body);color:var(--conversion-graphite);}
+.conversion-receipt-next strong {display:block;margin-bottom:4px;color:var(--conversion-ink);font-weight:500;}
+.conversion-receipt figcaption {margin-top:12px;color:var(--conversion-graphite);font:400 14px/20px var(--conversion-body);}
 
 /* The quote occupies space only when an approved quotation is configured. */
 .conversion-proof {margin-top:var(--conversion-section-space);padding-block:48px;background:var(--conversion-soft);}
@@ -249,6 +254,7 @@ body:is(.conversion-home,.conversion-pilot,.conversion-book) {
 .book-title {font:400 clamp(40px,4.4vw,64px)/1.08 var(--conversion-display);letter-spacing:-.04em;text-wrap:balance;}
 .book-introduction {max-width:100%;}
 .book-intro {max-width:60ch;margin-top:24px!important;color:var(--conversion-graphite);font:400 18px/28px var(--conversion-body);}
+.book-scope-note {max-width:60ch;margin-top:20px!important;color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);}
 .book-meta {max-width:60ch;margin-top:16px!important;color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);}
 .book-panel {margin-top:32px;padding:32px;border-radius:12px;background:var(--conversion-panel);min-width:0;}
 .book-panel>.book-meta {margin-top:0!important;}
@@ -388,10 +394,11 @@ html:has(>body.n8iv-content-page>.conversion-header) {overflow-x:clip;}
 }
 
 @media(max-width:1000px) and (orientation:portrait) {
-  .conversion-home-hero {grid-template-columns:minmax(0,1fr);row-gap:24px;padding-block:16px;}
+  .conversion-home-hero {grid-template-columns:minmax(0,1fr);row-gap:16px;padding-block:16px;}
   .conversion-home .conversion-hero-portrait {grid-area:1 / 1;max-height:52vh;max-height:52svh;}
   .conversion-hero-layout {grid-area:2 / 1;padding:0 24px;}
   .conversion-home-hero h1 {max-width:18ch;font-size:clamp(32px,7.5vw,52px);line-height:1.06;}
+  .conversion-hero-subhead {margin-top:12px!important;}
   .conversion-hero-actions {margin-top:20px;}
 }
 @media(max-width:400px) and (orientation:portrait) {
@@ -400,10 +407,18 @@ html:has(>body.n8iv-content-page>.conversion-header) {overflow-x:clip;}
 @media(max-height:520px) and (orientation:landscape) {
   .conversion-hero-layout {padding-block:16px;}
   .conversion-home-hero h1 {font-size:clamp(26px,4.5vw,48px);line-height:1.05;}
+  .conversion-hero-subhead {margin-top:8px!important;font-size:14px;line-height:20px;}
   .conversion-hero-actions {margin-top:12px;}
 }
 
 @media(max-width:640px) and (orientation:landscape) {
   .conversion-hero-layout {padding-inline:20px 12px;}
   .conversion-hero-actions .conversion-button::after {display:none;}
+}
+
+@media(max-height:680px) and (orientation:portrait) {
+  .conversion-home .conversion-hero-portrait {max-height:34vh;max-height:34svh;}
+}
+@media(max-width:640px) and (max-height:360px) and (orientation:landscape) {
+  .conversion-hero-call-note {display:none;}
 }

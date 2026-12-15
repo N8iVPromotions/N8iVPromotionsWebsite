@@ -197,15 +197,15 @@
         lastName: parts.join(' '),
         email: data.email || '',
         company: data.company || '',
-        challenge: `Revenue Self-Audit score: ${result.score}/100 (${result.band}).`
+        challenge: `Client self-audit score: ${result.score}/100 (${result.label}).`
       };
       sessionStorage.setItem('n8iv_fit_review_draft', JSON.stringify(draft));
-      sessionStorage.setItem('n8iv_self_audit_result', JSON.stringify({ score: result.score, band: result.band }));
+      sessionStorage.setItem('n8iv_self_audit_result', JSON.stringify({ score: result.score, band: result.band, label: result.label }));
     } catch (e) {}
   }
   function renderResult(result) {
     resultPanel.querySelector('[data-score]').textContent = result.score;
-    resultPanel.querySelector('[data-score-band]').textContent = result.band;
+    resultPanel.querySelector('[data-score-band]').textContent = result.label;
     resultPanel.querySelector('[data-score-copy]').textContent = result.summary;
     resultPanel.querySelector('[data-category-results]').innerHTML = result.categories.map(item => `<div class="result-row"><span>${item.name}</span><strong>${item.score}%</strong></div>`).join('');
     resultPanel.querySelector('[data-followup-message]').textContent = 'This score is based on your answers.';

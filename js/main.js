@@ -441,8 +441,8 @@
     try { result = JSON.parse(sessionStorage.getItem('n8iv_self_audit_result') || 'null'); } catch (e) {}
     const title = context.querySelector('strong');
     const note = context.querySelector('span');
-    if (title) title.textContent = result ? `Your Revenue Self-Audit score: ${result.score}/100 (${result.band}).` : 'You came from the Revenue Self-Audit.';
-    if (note) note.textContent = 'Your score is context for the review, not a verified attribution result. Add or confirm your details to request a free Fit Review. Your written Fit Summary follows within 48 hours after the completed review.';
+    if (title) title.textContent = result ? `Your self-audit score is ${result.score}/100.` : 'Your client self-audit';
+    if (note) note.textContent = 'Bring this score to your free Fit Review. You’ll receive a written summary within 48 hours after the call.';
     context.hidden = false;
     if (source) source.value = result ? `N8iV Revenue Self-Audit → Fit Review (score ${result.score}/100)` : 'N8iV Revenue Self-Audit → Fit Review';
     return;
