@@ -113,21 +113,29 @@ body:is(.conversion-home,.conversion-pilot,.conversion-book) {
 .conversion-menu-toggle[aria-expanded="true"] .conversion-menu-open {display:none;}
 .conversion-menu-toggle[aria-expanded="true"] .conversion-menu-close {display:block;}
 
-/* Home: one featured Receipt, with no competing hero media or overlapping cards. */
+/* The portrait meets the viewport edges. The header occupies the rest of the first screen. */
+.conversion-home {--home-header:80px;}
 .conversion-home-hero {
-  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;
-  align-items:center;padding-top:64px;
+  position:relative;isolation:isolate;display:grid;align-items:center;
+  min-height:calc(100vh - var(--home-header));min-height:calc(100svh - var(--home-header));
+  background:var(--conversion-white);
 }
-.conversion-hero-copy,.conversion-hero-visual {min-width:0;}
+.conversion-home .conversion-hero-portrait {
+  position:absolute;z-index:-1;inset:0 0 0 auto;display:block;width:56%;height:100%;
+  object-fit:cover;object-position:50% 20%;
+}
+.conversion-hero-layout {padding-block:48px;}
+.conversion-hero-copy {max-width:46%;min-width:0;}
 .conversion-home-hero h1 {
-  max-width:17ch;color:var(--conversion-ink);
-  font:400 clamp(40px,4.4vw,64px)/1.08 var(--conversion-display);letter-spacing:-.045em;text-wrap:balance;
+  max-width:16ch;color:var(--conversion-ink);
+  font:400 clamp(40px,4.75vw,76px)/1.04 var(--conversion-display);letter-spacing:-.05em;text-wrap:balance;
 }
-.conversion-hero-body {max-width:52ch;margin-top:24px!important;color:var(--conversion-graphite);font:400 18px/28px var(--conversion-body);}
-.conversion-hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:24px;}
-.conversion-hero-note {max-width:48ch;margin-top:16px!important;color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);}
-.conversion-hero-visual {padding:16px;border-radius:12px;background:var(--conversion-panel);}
-.conversion-hero-receipt-wrap {width:100%;min-width:0;scroll-margin-top:104px;}
+.conversion-hero-actions {margin-top:32px;}
+.conversion-home-sample {padding-block:var(--conversion-section-space);scroll-margin-top:var(--home-header);background:var(--conversion-soft);}
+.conversion-sample-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(40px,6vw,96px);}
+.conversion-sample-layout .conversion-section-title {max-width:19ch;}
+.conversion-sample-layout .conversion-section-intro {max-width:45ch;}
+.conversion-sample-note {max-width:42ch;margin-top:20px!important;color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);}
 .conversion-receipt {
   width:100%;min-width:0;padding:28px;border:0;border-radius:8px;background:var(--conversion-white);
   color:var(--conversion-ink);font-family:var(--conversion-body);font-variant-numeric:tabular-nums;
@@ -271,12 +279,12 @@ html:has(>body.n8iv-content-page>.conversion-header) {overflow-x:clip;}
 
 @media(min-width:768px) {.pilot-sticky {display:none;}}
 @media(max-width:1100px) and (min-width:768px) {
-  .conversion-home-hero {gap:32px;}
   .conversion-receipt {padding:24px;}
   .conversion-header .conversion-header-inner,.conversion-navigation {gap:16px;}
   .conversion-brand {flex-basis:192px;width:192px;}
 }
 @media(max-width:860px) {
+  .conversion-home {--home-header:72px;}
   .conversion-header .conversion-header-inner {flex-wrap:wrap;gap:8px;min-height:72px;padding:12px 24px;}
   .conversion-brand {flex-basis:200px;width:200px;}
   .conversion-header .conversion-header-cta {margin-left:auto;}
@@ -298,13 +306,7 @@ html:has(>body.n8iv-content-page>.conversion-header) {overflow-x:clip;}
   .conversion-shell {padding-inline:24px;}
   .conversion-section {scroll-margin-top:96px;}
   .conversion-section-title {font-size:32px;line-height:40px;}
-  .conversion-home-hero {grid-template-columns:1fr;gap:32px;padding-top:32px;}
-  .conversion-home-hero h1 {max-width:19ch;font-size:40px;line-height:44px;}
-  .conversion-hero-body {margin-top:20px!important;font-size:16px;line-height:24px;}
-  .conversion-hero-actions {margin-top:24px;}
-  .conversion-hero-actions .conversion-button {width:100%;}
-  .conversion-hero-note {margin-top:12px!important;}
-  .conversion-hero-visual {padding:12px;}
+  .conversion-sample-layout {grid-template-columns:minmax(0,1fr);gap:32px;}
   .conversion-receipt {padding:24px;}
   .conversion-receipt-lines {gap:16px;padding-block:24px;}
   .conversion-receipt-total {padding-top:20px;}
@@ -360,7 +362,7 @@ html:has(>body.n8iv-content-page>.conversion-header) {overflow-x:clip;}
   .conversion-shell,.pilot-shell {padding-inline:20px;}
   .conversion-header .conversion-header-inner {padding-inline:20px;}
   .conversion-footer .conversion-footer-inner {padding-inline:20px;}
-  .conversion-home-hero h1,.pilot-hero h1,.book-title {font-size:36px;line-height:40px;}
+  .pilot-hero h1,.book-title {font-size:36px;line-height:40px;}
   .conversion-receipt,.conversion-receipt-compact {padding:20px;}
   .conversion-receipt-heading {gap:8px;}
   .conversion-receipt-heading>span:first-child {gap:8px;}
@@ -380,4 +382,24 @@ html:has(>body.n8iv-content-page>.conversion-header) {overflow-x:clip;}
 }
 @media(prefers-reduced-motion:reduce) {
   .conversion-button,.conversion-faq summary::after {transition:none;}
+}
+
+@media(max-width:1000px) and (orientation:portrait) {
+  .conversion-home-hero {align-items:end;}
+  .conversion-home .conversion-hero-portrait {width:100%;object-position:50% 22%;}
+  .conversion-hero-layout {padding:0;}
+  .conversion-hero-copy {
+    width:min(560px,calc(100% - 32px));max-width:none;padding:24px;
+    background:var(--conversion-white);
+  }
+  .conversion-home-hero h1 {max-width:18ch;font-size:clamp(32px,7.5vw,52px);line-height:1.06;}
+  .conversion-hero-actions {margin-top:20px;}
+}
+@media(max-width:400px) and (orientation:portrait) {
+  .conversion-hero-copy {padding:20px;}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .conversion-hero-layout {padding-block:16px;}
+  .conversion-home-hero h1 {font-size:clamp(26px,4.5vw,48px);line-height:1.05;}
+  .conversion-hero-actions {margin-top:12px;}
 }

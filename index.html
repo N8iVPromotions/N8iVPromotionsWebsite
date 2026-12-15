@@ -20,6 +20,9 @@
 <meta name="twitter:image" content="https://www.n8ivpromotions.com/assets/home-og.png">
 <link rel="icon" href="/assets/clarity/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/n8iv-promotions-app-icon.png">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+  imagesrcset="/assets/images/home-portrait-480.webp 480w, /assets/images/home-portrait-800.webp 800w, /assets/images/home-portrait-1200.webp 1200w, /assets/images/home-portrait-1600.webp 1600w"
+  imagesizes="(max-width: 1000px) and (orientation: portrait) 100vw, 56vw">
 <link rel="preload" href="/assets/clarity/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/conversion.css">
 <script src="/js/ga-init.js"></script>
@@ -50,29 +53,40 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <section class="conversion-home-hero conversion-shell" aria-labelledby="home-title">
-    <div class="conversion-hero-copy">
-      <h1 id="home-title">Your client asks which ads brought in paying customers.</h1>
-      <p class="conversion-hero-body">Walk into the budget review with an answer you can show. We match Meta spend, HubSpot deals, and Stripe payments for one client, then show where the trail holds and where it breaks.</p>
-      <div class="conversion-hero-actions">
-        <a class="conversion-button" href="/book" data-location="home_hero">Request a Fit Review</a>
+  <section class="conversion-home-hero" aria-labelledby="home-title">
+    <img class="conversion-hero-portrait" src="/assets/images/home-portrait-800.webp"
+      srcset="/assets/images/home-portrait-480.webp 480w, /assets/images/home-portrait-800.webp 800w, /assets/images/home-portrait-1200.webp 1200w, /assets/images/home-portrait-1600.webp 1600w"
+      sizes="(max-width: 1000px) and (orientation: portrait) 100vw, 56vw"
+      width="1200" height="1600" alt="Black-and-white portrait of a man wearing glasses against a purple circle."
+      loading="eager" fetchpriority="high">
+    <div class="conversion-shell conversion-hero-layout">
+      <div class="conversion-hero-copy">
+        <h1 id="home-title">Your client asks which ads brought in paying customers.</h1>
+        <div class="conversion-hero-actions">
+          <a class="conversion-button" href="/book" data-location="home_hero">Request a Fit Review</a>
+        </div>
       </div>
-      <p class="conversion-hero-note">One client. One completed month. $750 one-time pilot if it fits.</p>
     </div>
-    <div class="conversion-hero-visual">
-      <div class="conversion-hero-receipt-wrap" id="receipt">
-        <figure class="conversion-receipt">
-  <div class="conversion-receipt-heading"><span>Revenue receipt</span><span>Sample</span></div>
-  <dl class="conversion-receipt-lines">
-    <div><dt>Meta spend, October</dt><dd>$18,400</dd></div>
-    <div><dt>Deals sourced from Meta</dt><dd>14</dd></div>
-    <div><dt>Total payments reviewed</dt><dd>$41,250</dd></div>
-    <div class="conversion-receipt-unmatched"><dt>Payments still unresolved</dt><dd>$4,450</dd></div>
-  </dl>
-  <dl class="conversion-receipt-total"><div><dt>Payments linked to Meta</dt><dd class="conversion-signal-number">$36,800</dd></div></dl>
-  <figcaption>Illustrative sample, not client data.</figcaption>
-</figure>
+  </section>
+
+  <section class="conversion-home-sample" id="receipt" aria-labelledby="receipt-title">
+    <div class="conversion-shell conversion-sample-layout">
+      <div>
+        <h2 class="conversion-section-title" id="receipt-title">Walk into the budget review with an answer you can show.</h2>
+        <p class="conversion-section-intro">We match Meta spend, HubSpot deals, and Stripe payments for one client, then show where the trail holds and where it breaks.</p>
+        <p class="conversion-sample-note">One client. One completed month. $750 one-time pilot if it fits.</p>
       </div>
+      <figure class="conversion-receipt">
+        <div class="conversion-receipt-heading"><span>Revenue receipt</span><span>Sample</span></div>
+        <dl class="conversion-receipt-lines">
+          <div><dt>Meta spend, October</dt><dd>$18,400</dd></div>
+          <div><dt>Deals sourced from Meta</dt><dd>14</dd></div>
+          <div><dt>Total payments reviewed</dt><dd>$41,250</dd></div>
+          <div class="conversion-receipt-unmatched"><dt>Payments still unresolved</dt><dd>$4,450</dd></div>
+        </dl>
+        <dl class="conversion-receipt-total"><div><dt>Payments linked to Meta</dt><dd class="conversion-signal-number">$36,800</dd></div></dl>
+        <figcaption>Illustrative sample, not client data.</figcaption>
+      </figure>
     </div>
   </section>
 
