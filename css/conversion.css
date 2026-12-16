@@ -237,6 +237,26 @@ body:is(.conversion-home,.conversion-pilot,.conversion-book) {
 .pilot-steps p {margin-top:8px!important;color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);}
 .pilot-quick-answers {padding-bottom:40px;}
 .pilot-quick-answers .conversion-faq {margin-top:24px;}
+.pilot-request {padding-bottom:40px;}
+.pilot-request .conversion-faq {margin-top:0;}
+.pilot-request-form,.pilot-request-done {display:grid;gap:20px;padding-bottom:16px;}
+.pilot-request-note,.pilot-request-done p {color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);}
+.pilot-request-note a {color:var(--conversion-deep);text-decoration:underline;text-underline-offset:4px;}
+.pilot-request-field {display:grid;gap:8px;}
+.pilot-request-field label {font:500 16px/24px var(--conversion-body);}
+.pilot-request-field input {width:100%;min-height:48px;padding:10px 12px;border:1px solid #767676;border-radius:4px;background:var(--conversion-white);color:var(--conversion-ink);font:400 16px/24px var(--conversion-body);}
+.pilot-request-field input[aria-invalid="true"] {border-color:#b42318;}
+.pilot-request-field input:focus-visible,.pilot-request-done h3:focus-visible {outline:2px solid var(--conversion-deep);outline-offset:2px;}
+.pilot-request-trap {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+/* Outlined, so the booking button stays the primary action. */
+.pilot-request-submit {justify-self:start;min-height:48px;padding:10px 20px;border:1px solid var(--conversion-ink);border-radius:4px;background:var(--conversion-white);color:var(--conversion-ink);font:500 16px/24px var(--conversion-body);cursor:pointer;}
+.pilot-request-submit[aria-busy="true"] {cursor:progress;}
+.pilot-request .form-status {color:var(--conversion-ink);font:500 16px/24px var(--conversion-body);}
+.pilot-request .form-status:empty {display:none;}
+.pilot-request .form-status.error {color:#b42318;}
+.pilot-request-done h3 {font:500 20px/28px var(--conversion-body);}
+/* Keep focused controls clear of the sticky booking bar. */
+.pilot-request :is(summary,input,button,h3,.form-status) {scroll-margin-block:24px 120px;}
 .pilot-footer {padding-block:0 32px;}
 .pilot-footer nav {display:flex;gap:24px;}
 .pilot-footer a {display:inline-flex;align-items:center;min-height:44px;padding-block:8px;color:var(--conversion-graphite);font:400 16px/24px var(--conversion-body);text-decoration:underline;text-underline-offset:4px;}
