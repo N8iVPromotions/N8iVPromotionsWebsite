@@ -23,13 +23,15 @@
 <link rel="preload" href="/assets/clarity/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/conversion.css">
 <script src="/js/ga-init.js"></script>
-<script src="/js/meta-pixel.js" defer></script>
+<script src="/js/meta-pixel.js" data-auto-events="off" defer></script>
 <script src="/js/hubspot-init.js" defer></script>
 <script src="/js/arie-init.js" defer></script>
 <script src="/js/oai-pixel.js" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXEBK6Y9LJ"></script>
 <script src="/js/conversion-config.js" defer></script>
 <script src="/js/conversion.js" defer></script>
+<script src="/js/main.js" defer></script>
+<script src="/js/pilot-request.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.n8ivpromotions.com/#org","name":"N8iV Promotions","sameAs":["https://www.instagram.com/n8ivpromotions/"],"url":"https://www.n8ivpromotions.com/","logo":"https://www.n8ivpromotions.com/assets/n8iv-promotions-app-icon.png","address":{"@type":"PostalAddress","addressLocality":"Scottsdale","addressRegion":"AZ","addressCountry":"US"},"founder":{"@type":"Person","name":"Zajen McArton","sameAs":"https://www.linkedin.com/in/zajen-mcarton"}},{"@type":"WebSite","@id":"https://www.n8ivpromotions.com/#website","url":"https://www.n8ivpromotions.com/","name":"N8iV Promotions","publisher":{"@id":"https://www.n8ivpromotions.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://www.n8ivpromotions.com/pilot#service","name":"Agency attribution pilot","serviceType":"Marketing attribution analysis","description":"One completed month of an agency client’s Meta Ads spend, HubSpot deals, and Stripe payments, reconciled into a one-page, founder-reviewed Revenue Receipt.","url":"https://www.n8ivpromotions.com/pilot","provider":{"@id":"https://www.n8ivpromotions.com/#org"},"audience":{"@type":"BusinessAudience","audienceType":"Marketing agencies"},"offers":{"@type":"Offer","price":"750","priceCurrency":"USD","url":"https://www.n8ivpromotions.com/pilot"}}</script>
 </head>
@@ -88,6 +90,28 @@
       <details><summary>What if our tracking is messy?</summary><p>The Receipt shows what the records support and what stays unresolved.</p></details>
       <details><summary>Who is this for?</summary><p>Performance agencies with an active Meta client, reliable deal and payment records, and an upcoming budget decision. If they use a different stack, ask on the call.</p></details>
       <details><summary>Is there a monthly commitment?</summary><p>No. The pilot is a written one-time scope. If you choose a separate monthly agreement, the $750 pilot fee is credited to your first month.</p></details>
+    </div>
+  </section>
+
+  <!-- Optional alternative to booking. js/pilot-request.js reveals it; js/main.js sends it. -->
+  <section class="pilot-request" data-pilot-request hidden aria-label="Send a request instead">
+    <div class="conversion-faq">
+      <details>
+        <summary>Prefer email? Send a request instead</summary>
+        <form class="pilot-request-form" action="/api/audit-request" method="post" data-audit-request-form>
+          <p class="pilot-request-note">This is optional. You can still book a Fit Review with the button on this page. All three fields are required to send a request.</p>
+          <div class="pilot-request-field"><label for="firstName">First name</label><input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="80" required></div>
+          <div class="pilot-request-field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required></div>
+          <div class="pilot-request-field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" maxlength="160" required></div>
+          <div class="pilot-request-trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="sourcePage" value="N8iV Promotions pilot page">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAEEjtLJdIz5stw6H" data-theme="light" data-appearance="interaction-only"></div>
+          <button class="pilot-request-submit" type="submit">Send request</button>
+          <p class="form-status" id="audit-form-status" role="status" aria-live="polite"></p>
+          <p class="pilot-request-note">Every request is reviewed personally. Expect a reply within 1 business day. <a href="/privacy">How we use your details</a></p>
+        </form>
+        <div class="pilot-request-done" data-request-done hidden><h3 tabindex="-1">Request received.</h3><p>Expect a reply within 1 business day, with next steps for your request.</p></div>
+      </details>
     </div>
   </section>
 </main>

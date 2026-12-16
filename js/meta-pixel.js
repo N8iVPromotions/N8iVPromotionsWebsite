@@ -8,5 +8,8 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 try { if (localStorage.getItem('n8iv_ga_opt_out') === '1') { fbq('consent', 'revoke'); } } catch (e) {}
+// Pages that set data-auto-events="off" on this script tag keep the page view but
+// stop the pixel reading form fields and button clicks on its own.
+if (document.currentScript?.dataset.autoEvents === 'off') fbq('set', 'autoConfig', false, '1752381592484843');
 fbq('init', '1752381592484843');
 fbq('track', 'PageView');
